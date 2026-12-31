@@ -1,0 +1,64 @@
+{
+  "name": "@boss-agent/owner-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsdown",
+    "clean": "rm -rf lib"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-agent": "0.1.7-rc.1",
+    "@deepseek-ai/dsh-skill": "0.1.7-rc.1",
+    "@deepseek-ai/dsh-tools": "0.1.7-rc.1",
+    "@deepseek-ai/dsh-util-values": "0.1.7-rc.1",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:../../upstream/deepseek-harness/vendor/cordis",
+    "@deepseek-ai/dsh-api-session-controller": "link:../../upstream/deepseek-harness/packages/api/session-controller",
+    "@deepseek-ai/dsh-client-ui-renderer": "link:../../upstream/deepseek-harness/packages/client/ui-renderer",
+    "@deepseek-ai/dsh-client-ui-settings": "link:../../upstream/deepseek-harness/packages/client/ui-settings",
+    "@deepseek-ai/dsh-client-ui-slots": "link:../../upstream/deepseek-harness/packages/client/ui-slots",
+    "@deepseek-ai/dsh-client-ui-workspace": "link:../../upstream/deepseek-harness/packages/client/ui-workspace",
+    "@deepseek-ai/dsh-agent": "link:../../upstream/deepseek-harness/packages/core/agent",
+    "@deepseek-ai/dsh-llm": "link:../../upstream/deepseek-harness/packages/llm/llm",
+    "@deepseek-ai/dsh-skill": "link:../../upstream/deepseek-harness/packages/skill/skill",
+    "@deepseek-ai/dsh-tools": "link:../../upstream/deepseek-harness/packages/core/tools",
+    "@deepseek-ai/dsh-util-values": "link:../../upstream/deepseek-harness/packages/util/values",
+    "@boss-agent/knowledge": "workspace:*",
+    "@types/node": "^26.0.0",
+    "@types/react": "~18.3.1",
+    "react": "^18.2.0",
+    "tsdown": "^0.22.2",
+    "typescript": "~5.9.0",
+    "@deepseek-ai/dsh-client-ui-primitives": "link:../../upstream/deepseek-harness/packages/client/ui-primitives",
+    "@deepseek-ai/dsh-client-ui-conversation": "link:../../upstream/deepseek-harness/packages/client/ui-conversation",
+    "@deepseek-ai/dsh-client-ui-chat": "link:../../upstream/deepseek-harness/packages/client/ui-chat",
+    "@deepseek-ai/dsh-client-store": "link:../../upstream/deepseek-harness/packages/client/store"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  }
+}

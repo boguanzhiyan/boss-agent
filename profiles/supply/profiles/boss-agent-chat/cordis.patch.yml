@@ -1,0 +1,28 @@
+# 企业员工工作台 Agent 对话 Profile（headless，一次性任务 + --session-id 续会话）。
+# 与 boss-agent-supply 的区别：
+#   1. 连接器指向共享 Mock ERP :8819（与演示栈复用，ensure-mock-erp.sh 拉起/复用）；
+#   2. **不写静态 developmentCaller** ——身份只在服务端 agent/created 时由
+#      boss-agent-context-plugin 绑定，且唯一来源是每请求 mode 600 临时 --patch overlay
+#      （spec trusted-entry 03-design §7③ 退路一，用后即删）。
+#      无 overlay 时什么都不绑 → 每次工具调用 governance 拒绝 missing-identity
+#      （fail-closed 默认），这正是验收 A10 要证明的行为。
+#   3. 不含 workflow 工具：v1 只做只读业务查询（stock/PO/在途/知识），不签 JWT。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js
+    - id: boss-agent-supply-chain-tools
+      name: ../../../../plugins/boss-agent-supply-chain-tools/lib/index.js
+      config:
+        # 共享 Mock ERP：:8819（与 start-workflow-demo.sh 复用，由 ensure-mock-erp.sh 拉起/复用）
+        baseUrl: http://127.0.0.1:8819
+        allowDevCredentials: true
+        timeoutMs: 5000
+        maxRetries: 2
+        totalDeadlineMs: 12000
+    # K1 知识库工具（dbPath 缺省经 BOSS_AGENT_DB_PATH，与 audit 插件同一 SQLite 文件）
+    - id: boss-agent-knowledge-tools
+      name: ../../../../plugins/boss-agent-knowledge-tools/lib/index.js

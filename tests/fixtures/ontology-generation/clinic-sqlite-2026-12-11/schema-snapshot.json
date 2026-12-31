@@ -1,0 +1,594 @@
+{
+  "connectorKind": "sqlite",
+  "sourceId": "clinic-sqlite",
+  "capturedAt": "2026-12-11T00:00:00.000Z",
+  "tables": [
+    {
+      "name": "appointment_slots",
+      "columns": [
+        {
+          "name": "slotId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "deptId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "weekday",
+          "dataType": "INTEGER",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "slotId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_appointment_slots_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "audit_events",
+      "columns": [
+        {
+          "name": "eventId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "patient_id",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "action",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "eventId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_audit_events_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "departments",
+      "columns": [
+        {
+          "name": "deptId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "deptName",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "floor",
+          "dataType": "INTEGER",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "deptId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_departments_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "doctor_schedule",
+      "columns": [
+        {
+          "name": "doctorId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "weekday",
+          "dataType": "INTEGER",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "roomNo",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "doctorId",
+        "weekday"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_doctor_schedule_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "doctors",
+      "columns": [
+        {
+          "name": "doctorId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "doctorName",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "deptId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "title",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "doctorId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_doctors_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "drugs",
+      "columns": [
+        {
+          "name": "drugCode",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "drugName",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "atcCode",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "drugCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_drugs_1",
+        "sqlite_autoindex_drugs_2"
+      ],
+      "uniqueKeys": [
+        [
+          "atcCode"
+        ]
+      ]
+    },
+    {
+      "name": "import_batches",
+      "columns": [
+        {
+          "name": "batchId",
+          "dataType": "INTEGER",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "importedAt",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operatorId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "batchId"
+      ],
+      "foreignKeys": [],
+      "indexes": [],
+      "uniqueKeys": []
+    },
+    {
+      "name": "lab_results",
+      "columns": [
+        {
+          "name": "resultId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "visitNo",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "panelCode",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "resultValue",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operatorId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "resultId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_lab_results_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "patients",
+      "columns": [
+        {
+          "name": "patientId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "patientNo",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "patientName",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "birthDate",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "homeDeptId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "patientId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_patients_1",
+        "sqlite_autoindex_patients_2"
+      ],
+      "uniqueKeys": [
+        [
+          "patientNo"
+        ]
+      ]
+    },
+    {
+      "name": "prescriptions",
+      "columns": [
+        {
+          "name": "prescriptionId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "visitNo",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "drugCode",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "courseNo",
+          "dataType": "INTEGER",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "dosage",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "prescriptionId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_prescriptions_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "referrals",
+      "columns": [
+        {
+          "name": "referralId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "patientId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "deptId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "batchId",
+          "dataType": "INTEGER",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "duplicateOfNo",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "referralId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_referrals_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "schedule_exceptions",
+      "columns": [
+        {
+          "name": "exceptionId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "doctorId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "weekday",
+          "dataType": "INTEGER",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "effectiveFrom",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "exceptionId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_schedule_exceptions_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "visit_mirrors",
+      "columns": [
+        {
+          "name": "mirrorId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "visitNo",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "note",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "mirrorId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_visit_mirrors_1"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "visits",
+      "columns": [
+        {
+          "name": "visitId",
+          "dataType": "INTEGER",
+          "nullable": true,
+          "autoIncrement": true,
+          "defaultValue": null
+        },
+        {
+          "name": "patientId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "doctorId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "slotId",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "visitNo",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "visitDate",
+          "dataType": "TEXT",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "deptId",
+          "dataType": "TEXT",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "visitId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "sqlite_autoindex_visits_1"
+      ],
+      "uniqueKeys": [
+        [
+          "visitNo"
+        ]
+      ]
+    }
+  ]
+}

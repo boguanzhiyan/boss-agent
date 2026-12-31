@@ -1,0 +1,8 @@
+{
+  "extends": "../boss-agent-business-tools/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib"
+  },
+  "include": ["src/**/*.ts"]
+}

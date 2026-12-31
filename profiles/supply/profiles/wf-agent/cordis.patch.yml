@@ -1,0 +1,56 @@
+# Workflow 主流程演示 Agent Profile（阶段 B 真实对话验收用）。
+# 调用链：身份 → 治理屏障 → 审计 → 库存只读工具 + 工作流持票薄客户端。
+# 前置：mock ERP（默认 8819）、capability-api + worker（development + BOSS_AGENT_DEBUG_WORKFLOWS=on，
+#       默认 8820），并在启动 dsh 前经环境变量 BOSS_AGENT_WORKBENCH_TOKEN 注入与下列
+#       developmentCaller 同主体/租户/权限/数据范围的票据（09 §2.2 身份闸门强制一致）。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+      config:
+        developmentCaller:
+          subject: wf-demo-user
+          tenant: t-huabei
+          dataScopes:
+            - HB03
+          permissions:
+            - stock:read
+            - purchase:read
+            - workflow:start
+            - workflow:read
+          source: development-config
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js
+    # 库存只读：Agent 决策前查库存/在途，直连模拟 ERP（与工作流 Worker 同一数据源）
+    - id: boss-agent-supply-chain-tools
+      name: ../../../../plugins/boss-agent-supply-chain-tools/lib/index.js
+      config:
+        baseUrl: http://127.0.0.1:8819
+        allowDevCredentials: true
+        timeoutMs: 5000
+        maxRetries: 2
+        totalDeadlineMs: 12000
+    # 工作流薄客户端：只持票转发正式 API；票据来自 BOSS_AGENT_WORKBENCH_TOKEN，不落配置。
+    # workflowCatalog 是部署方开放给本 Agent 的流程目录（选择依据，非授权机制；
+    # 合法性仍由服务端注册表裁决）。
+    - id: boss-agent-workflow-tools
+      name: ../../../../plugins/boss-agent-workflow-tools/lib/index.js
+      config:
+        baseUrl: http://127.0.0.1:8820
+        workflowCatalog:
+          - defName: inventory-replenishment-advice
+            whenToUse: 库存巡检与采购跟进——用户给出工厂、物料、安全库存与目标库存，需要判断物料是否缺料并计算补货缺口（只产出建议，不自动下单）
+            requiredArguments: plant（工厂代码）, materialCode（物料编码）, safetyStock（安全库存数量）, targetStock（目标库存数量）
+          - defName: order-approval
+            whenToUse: 采购订单审批——按订单数量自动分诊：<30 件小额单自动通过并给出结论；≥30 件高额单会进入真实人工审批门等待有权限审批人决议（批准或拒绝，理由必填），流程在决议后自动恢复并给出最终结论。高额单启动后不会立刻有结论，必须如实告知用户"已提交、待人工审批"并给出实例编号，不得声称已通过或已拒绝；审批由人在工作台或审批接口完成，Agent 不得自行决议，也不要重复启动同一张单
+            requiredArguments: orderNo（采购单号，如 PO-2026-1007）
+          - defName: lead-processing
+            whenToUse: 销售线索建档与路由——用户提供公司名、联系人与线索来源，需要按来源分配企业深度校验或 SMB 轻校验并给出跟进建议（不外呼，纯建档）
+            requiredArguments: company（公司名）, contact（联系人邮箱或电话）, leadSource（线索来源：partner 合作伙伴 / event 展会 / outbound 外呼，或其他）
+          - defName: purchase-request
+            whenToUse: 采购订单处理（H4 演示流程）——用户要"申请采购/提交采购申请/走采购流程"并给出工厂、物料、数量与事由时使用。流程核查库存后生成采购订单草案（流程内 JSON，不是 ERP 采购单，无任何外部写操作），提交人工审批门等待有权限审批人决议（批准或拒绝，理由必填）。启动后不会立刻有结论，必须如实告知用户"申请已提交、待人工审批"并给出实例编号，不得声称已批准或已拒绝；审批由人完成，Agent 不得自行决议，也不要重复启动同一申请
+            requiredArguments: plant（工厂代码）, materialCode（物料编码）, requestedQty（申请采购数量）, reason（申请事由，必填）, unitPriceEstimate（预估单价，可选）, supplier（建议供应商，可选）
+          - defName: delivery-tracking
+            whenToUse: 到货跟踪与跟催（H5 演示流程）——用户说"跟催到货/催交期/看到货/在途单怎么还没到/跟单"并给出工厂、物料与跟踪事由时使用。流程双查库存与未结采购单后生成跟催清单（流程内 JSON：在途数量、每单状态分诊与跟催建议），提交人工确认门等待有权限确认人决议（确认或退回，理由必填）。启动后不会立刻有结论，必须如实告知用户"清单已生成、待人工确认"并给出实例编号，不得声称已跟催或已通知供应商；本流程只产出清单，不发送任何外部通知、不修改采购单、零 ERP 写入，确认由人完成，Agent 不得自行决议，也不要重复启动同一跟踪
+            requiredArguments: plant（工厂代码）, materialCode（物料编码）, reason（跟踪事由，必填）

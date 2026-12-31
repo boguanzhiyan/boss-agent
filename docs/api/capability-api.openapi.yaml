@@ -1,0 +1,1115 @@
+openapi: 3.0.3
+info:
+  title: Boss Agent 能力底座 Capability API
+  version: 1.0.0
+  description: |
+    Boss Agent AI 能力底座的**对外集成契约**（供合作系统对接）。
+
+    ## 覆盖范围
+    - 业务单工具管道 `/v1/**`（供应链只读、知识库读写）
+    - 工作流 API `/api/workflows/**`（流程实例生命周期、审批、人工处置）
+    - 公共探针 `/api/health`
+
+    ## 明确不在本契约内
+    - `/api/admin/**`：内部运维观测面（独立权限集 + 装配开关），不对合作系统开放
+    - `/api/debug/**`：development 专用调试面，生产不存在
+    - 写工具（如创建采购单）**没有单工具端点**：一切外部写副作用只能以
+      「工作流实例 + 审批门」形态执行——先创建/启动流程，由审批人决议后
+      引擎在派发前做审批有效性（D7）与业务前提（D-4）复核，全部通过才执行
+
+    ## 认证
+    除 `/api/health` 外一律 `Authorization: Bearer <JWT>`（HS256/RS256 工作台短票，
+    默认 300s）。身份只取自验票产物；请求体/查询参数中的 tenant/subject 一律无效。
+    关键 claim：`tenant`、`subject`、`permissions`、`dataScopes`（如工厂范围）。
+    无票/无效票 → 401 `authentication-failed`；已认证但权限不足 → 403 `permission-denied`（或 `wf-permission-denied`）。
+
+    ## 通用约定
+    - 成功响应封套：`{ "data": ..., "meta": { "requestId": "..." } }`（`/v1/**` 的 meta 另有 `callId` 与 `connector` 字段）
+    - 错误响应：`{ "error": { "code": "...", "message": "...", "requestId": "..." } }`
+    - 每个响应都带 `X-Request-Id` 头；调用方可用它在管理面追踪（`/api/admin/traces/:requestId`，运维侧）
+    - 时间字段一律 ISO 8601 UTC
+    - 租户隔离：所有资源按票据 `tenant` 强制隔离，跨租户访问返回与「不存在」同构的 404（不泄露存在性）
+
+paths:
+  /api/health:
+    get:
+      summary: 公共存活探针（无认证）
+      description: 只表示「进程活着且能应答」，零业务数据。组件级健康在管理面（运维授权后可见），此处不下放。
+      tags: [公共]
+      security: []
+      responses:
+        '200':
+          description: 服务存活
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status: { type: string, enum: [ok] }
+                      service: { type: string, example: boss-agent-capability-api }
+                required: [data]
+
+  /v1/supply-chain/plants/{plant}/materials/{materialCode}/stock:
+    get:
+      summary: 查询物料库存（只读）
+      tags: [供应链]
+      description: |
+        治理工具 `boss_agent_query_stock`，需要权限 `stock:read`，且 `plant` 必须在票据
+        `dataScopes` 工厂范围内（跨范围 403）。
+      parameters:
+        - name: plant
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{2,16}$' }
+          example: HB03
+        - name: materialCode
+          in: path
+          required: true
+          schema: { type: string }
+          example: M-3003
+      responses:
+        '200':
+          description: 库存数据（meta.connector 含连接器调用元信息）
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/StockLevel' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/supply-chain/purchase-orders/{orderNo}:
+    get:
+      summary: 查询采购单（只读）
+      tags: [供应链]
+      description: 治理工具 `boss_agent_query_purchase_order`，需要权限 `purchase:read`。
+      parameters:
+        - name: orderNo
+          in: path
+          required: true
+          schema: { type: string }
+          example: PO-2026-1006
+      responses:
+        '200':
+          description: 采购单数据
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/PurchaseOrder' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/knowledge/search:
+    post:
+      summary: 知识库检索
+      tags: [知识库]
+      description: 治理工具 `boss_agent_search_knowledge`，需要权限 `knowledge:search`。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query: { type: string, description: '检索词' }
+                limit: { type: integer, description: '返回条数上限（缺省服务侧默认）' }
+      responses:
+        '200':
+          description: 命中列表（totalHits 可能为下界，见 totalHitsTruncated）
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          hits:
+                            type: array
+                            items: { $ref: '#/components/schemas/KnowledgeHit' }
+                          totalHits: { type: integer }
+                          totalHitsTruncated: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/knowledge/documents/{id}/jobs:
+    get:
+      summary: 获取解析任务列表
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 获取解析任务列表成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/documents/{id}/chunks:
+    get:
+      summary: 获取文档分块
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 获取文档分块成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/documents/{id}/content:
+    get:
+      summary: 获取文档正文
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 获取文档正文成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/documents/{id}/retry:
+    post:
+      summary: 重新提交解析任务
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '202': { description: 重新提交解析任务成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/spaces:
+    get:
+      summary: 列出可见知识空间
+      responses:
+        '200': { description: 列出可见知识空间成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      summary: 创建知识空间
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                description: { type: string }
+      responses:
+        '201': { description: 创建知识空间成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/spaces/{id}:
+    delete:
+      summary: 删除知识空间及其文档
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '204': { description: 删除知识空间及其文档成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/spaces/{id}/members:
+    get:
+      summary: 列出空间成员
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: 列出空间成员成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      summary: 设置空间成员权限（传 null 移除）
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject, role]
+              properties:
+                subject: { type: string }
+                role: { type: string, nullable: true, enum: [reader, writer, null] }
+      responses:
+        '204': { description: 设置空间成员权限（传 null 移除）成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/integration/semantic-query:
+    post:
+      summary: 查询实体
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ontologyVersion, entityName, properties]
+              properties:
+                ontologyVersion: { type: integer, minimum: 1 }
+                entityName: { type: string }
+                properties: { type: array, minItems: 1, items: { type: string } }
+                relationPath: { type: array, items: { type: string } }
+      responses:
+        '200': { description: 查询实体成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/integration/semantic-metric:
+    post:
+      summary: 计算指标
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ontologyVersion, metricName]
+              properties:
+                ontologyVersion: { type: integer, minimum: 1 }
+                metricName: { type: string }
+      responses:
+        '200': { description: 计算指标成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/knowledge/documents:
+    get:
+      summary: 列出可见文档
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+        - { name: spaceId, in: query, schema: { type: string } }
+        - { name: public, in: query, schema: { type: boolean } }
+        - { name: limit, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: 列出可见文档成功 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      summary: 上传知识文档（multipart）
+      tags: [知识库]
+      description: |
+        治理工具 `boss_agent_ingest_knowledge_document`，需要权限 `knowledge:ingest`。
+        默认异步解析，上传请求上限 20 MiB。兼容同步模式仅接受 2 MiB 以内的文本。
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, title]
+              properties:
+                file: { type: string, format: binary }
+                spaceId: { type: string }
+                title: { type: string, maxLength: 200 }
+                source: { type: string, maxLength: 200, description: '来源标注（可选）' }
+      responses:
+        '202': { description: 已接收，等待异步解析 }
+        '201':
+          description: 已入库（同 title 复用时 reused=true）
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          documentId: { type: string }
+                          version: { type: integer }
+                          reused: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413':
+          description: 超过 2MB 上限（kb-payload-too-large）
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+        '415':
+          description: 非 multipart 或不支持的文件类型（kb-unsupported-media-type）
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+
+  /v1/knowledge/documents/{id}:
+    get:
+      summary: 读取知识文档
+      tags: [知识库]
+      description: 治理工具 `boss_agent_get_knowledge_document`，需要权限 `knowledge:read`。
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 文档内容与元信息
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Envelope' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      summary: 删除知识文档
+      tags: [知识库]
+      description: 治理工具 `boss_agent_remove_knowledge_document`，需要权限 `knowledge:ingest`。
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: 已删除 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/workflows/definitions:
+    get:
+      summary: 已注册流程定义清单
+      tags: [工作流]
+      description: |
+        需要权限 `workflow:read`。返回可用于 `POST /api/workflows` 的
+        `defName`/`defVersion` 清单（最小暴露：不含步骤结构与条件表达式）。
+      responses:
+        '200':
+          description: 定义清单
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          required: [defName, defVersion, description]
+                          properties:
+                            defName: { type: string, example: purchase-request }
+                            defVersion: { type: string, example: '1' }
+                            description: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/workflows:
+    post:
+      summary: 创建流程实例
+      tags: [工作流]
+      description: |
+        需要权限 `workflow:start`。创建仅登记意图（phase=created），
+        流程在 `POST /:id/start` 后才物化推进。
+        支持 `Idempotency-Key` 请求头：同键重发返回 200 幂等重放（否则 201）。
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [defName]
+              properties:
+                defName: { type: string, description: '取自 GET /api/workflows/definitions' }
+                defVersion: { type: string, description: '缺省取该 defName 最新版本' }
+                arguments: { type: object, description: '流程入参（各定义自有形状）' }
+                sessionId: { type: string }
+            examples:
+              purchaseRequest:
+                value:
+                  defName: purchase-request
+                  arguments: { plant: HB03, materialCode: M-3003, qty: 50 }
+      responses:
+        '200': { description: 幂等重放（Idempotency-Key 命中）, content: { application/json: { schema: { $ref: '#/components/schemas/CreateView' } } } }
+        '201': { description: 已创建, content: { application/json: { schema: { $ref: '#/components/schemas/CreateView' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: 定义未知（wf-definition-unknown）, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } } }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { description: 定义/参数非法（wf-definition-invalid / wf-tool-not-referenceable）, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } } }
+    get:
+      summary: 流程实例列表（本租户）
+      tags: [工作流]
+      description: 需要权限 `workflow:read`。phase/defName 精确筛选，limit ≤200。
+      parameters:
+        - name: phase
+          in: query
+          schema: { $ref: '#/components/schemas/IntentPhase' }
+        - name: defName
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 200 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0, minimum: 0 }
+      responses:
+        '200':
+          description: 实例摘要列表
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/WorkflowSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/workflows/{id}:
+    get:
+      summary: 流程实例详情（步骤/产出/审计时间线）
+      tags: [工作流]
+      description: 需要权限 `workflow:read`。跨租户返回 404（同构，不泄露存在性）。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+      responses:
+        '200':
+          description: 实例详情
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/WorkflowDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/workflows/{id}/start:
+    post:
+      summary: 启动流程实例
+      tags: [工作流]
+      description: 需要权限 `workflow:start`。物化并开始推进；`retryStartFailed` 仅在 phase=start_failed 时可用。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                retryStartFailed: { type: boolean, default: false }
+      responses:
+        '200': { description: 已启动, content: { application/json: { schema: { $ref: '#/components/schemas/StartView' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/cancel:
+    post:
+      summary: 请求取消流程实例
+      tags: [工作流]
+      description: 需要权限 `workflow:start`。进入 cancel_requested 并收敛（在途步骤安全收住）。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+      responses:
+        '200': { description: 取消已受理, content: { application/json: { schema: { $ref: '#/components/schemas/StartView' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/approvals:
+    get:
+      summary: 实例的审批实体列表
+      tags: [审批]
+      description: 需要权限 `workflow:read`。返回该实例全部审批行（gate 系列与 re-confirmation 系列），多 attempt 按 attemptNo 递增。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+      responses:
+        '200':
+          description: 审批实体列表
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/Approval' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/workflows/{id}/steps/{seq}/decision:
+    post:
+      summary: 审批决议（批准/拒绝）
+      tags: [审批]
+      description: |
+        需要权限 `workflow:approve`（或审批行声明的 requiredPermission）。
+        - seq 指向 **approval-gate 步骤**：决议 gate 审批；批准后流程继续推进
+        - seq 指向 **D7 拦截的写步骤**（blocked_uncertain/await_human_input）：决议该步骤的
+          re-confirmation（D-3 原地重验），批准后写步骤回到 ready 再经派发前校验
+        服务端强制：审批有效期、SoD（高风险写操作禁止申请人自决）、快照一致性
+        （被审批参数与批准时快照不一致 → 409）。
+        幂等：携带 `idempotencyKey` 重发同决议 → 200 重放；重放仅限最新 attempt。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - $ref: '#/components/parameters/seq'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, reason]
+              properties:
+                decision: { type: string, enum: [approved, rejected] }
+                reason: { type: string, minLength: 1, maxLength: 500 }
+                idempotencyKey: { type: string, maxLength: 128, description: '不得以 dec: 开头（保留前缀）' }
+      responses:
+        '200': { description: 决议已记录（或幂等重放）, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionResult' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/steps/{seq}/approval-requests:
+    post:
+      summary: 重新发起审批（gate 过期/撤销收敛后）
+      tags: [审批]
+      description: |
+        需要权限 `workflow:retry`（运维/交付触点，申请人无自助）。
+        前置：gate 处于 blocked_uncertain(await_approval) 且最新 attempt 为
+        cancelled/rejected。产生 `:r<n>` 新 attempt（审计连续）。
+        未过期 active pending 重复调用 → 200 幂等返回既有；已过期未收敛 → 409。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - $ref: '#/components/parameters/seq'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: { type: string, maxLength: 500 }
+      responses:
+        '200': { description: 幂等返回既有 pending, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionResult' } } } }
+        '201': { description: 新 attempt 已创建, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionResult' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/steps/{seq}/reconfirm:
+    post:
+      summary: D7 拦截写步骤的原地重验（D-3）
+      tags: [审批]
+      description: |
+        需要权限 `workflow:retry`（仅人工触发，引擎绝不自动重验）。
+        适用场景：写步骤因审批过期/快照漂移被派发前校验拦截
+        （blocked_uncertain/await_human_input），以**当前参数**重新取得审批证据。
+        前置：实例 started 未取消、写步骤在拦截落点、gate 最新决议为 approved。
+        产生 `appr:reconf:` 前缀的独立 attempt 系列；快照按当前参数重算；
+        高风险写操作同样禁止申请人自验。被拒绝为终局（唯一出口=取消实例+新建）。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - $ref: '#/components/parameters/seq'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: { type: string, maxLength: 500 }
+      responses:
+        '200': { description: 幂等返回既有 re-confirmation, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionResult' } } } }
+        '201': { description: re-confirmation 已创建, content: { application/json: { schema: { $ref: '#/components/schemas/DecisionResult' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/approvals/{approvalId}/cancel:
+    post:
+      summary: 申请人撤销审批请求
+      tags: [审批]
+      description: |
+        仅**申请人本人**（applicantSubject 与流程发起人一致）可撤销，否则 403。
+        单事务两动作：审批行 cancelled(reason=applicant) + gate 收敛 blocked。
+        撤销 ≠ 终止流程：流程停在 blocked，不再需要时应另行取消实例。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - name: approvalId
+          in: path
+          required: true
+          schema: { type: string }
+          description: 含冒号的复合 ID，建议 encodeURIComponent 编码
+          example: 'appr%3Awf-1%3Astep-2'
+      responses:
+        '200': { description: 已撤销, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: 已有终局不可撤销（wf-approval-already-decided）, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } } }
+
+  /api/workflows/{id}/steps/{seq}/retry:
+    post:
+      summary: 重试失败步骤
+      tags: [人工处置]
+      description: 需要权限 `workflow:retry`。合法状态/并发 CAS/重试安全判定在服务层。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - $ref: '#/components/parameters/seq'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: { reason: { type: string } }
+      responses:
+        '200': { description: 已重试, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/steps/{seq}/skip:
+    post:
+      summary: 跳过步骤（人工跳过）
+      tags: [人工处置]
+      description: 需要权限 `workflow:skip`。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - $ref: '#/components/parameters/seq'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: { reason: { type: string } }
+      responses:
+        '200': { description: 已跳过, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/reconciliations/{rid}/resolve:
+    post:
+      summary: 对账决议（uncertain 步骤人工确认）
+      tags: [人工处置]
+      description: |
+        需要权限 `workflow:resolve`。对执行结果不确定（外部系统超时/5xx）的步骤，
+        凭外部证据裁决成功/失败。`sideEffectAttestation` 仅接受字面量 `no-side-effect`。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - name: rid
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resolution, evidence]
+              properties:
+                resolution: { type: string }
+                evidence: { type: string }
+                externalRef: { type: string }
+                sideEffectAttestation: { type: string, enum: [no-side-effect] }
+                idempotencyKey: { type: string, maxLength: 128 }
+      responses:
+        '200': { description: 已决议, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/audit-gaps/{gid}/acknowledge:
+    post:
+      summary: 确认审计缺口
+      tags: [人工处置]
+      description: 需要权限 `workflow:acknowledge`。
+      parameters:
+        - $ref: '#/components/parameters/intentId'
+        - name: gid
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: { reason: { type: string } }
+      responses:
+        '200': { description: 已确认, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/compensation-plans/{pid}/confirm:
+    post:
+      summary: 确认补偿计划
+      tags: [补偿]
+      description: 需要权限 `workflow:compensate`。
+      parameters: [{ $ref: '#/components/parameters/intentId' }, { name: pid, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                evidence: { type: string }
+                note: { type: string }
+      responses:
+        '200': { description: 已确认, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/compensation-plans/{pid}/dismiss:
+    post:
+      summary: 驳回补偿计划
+      tags: [补偿]
+      description: 需要权限 `workflow:compensate`。驳回必须给出证据与结论。
+      parameters: [{ $ref: '#/components/parameters/intentId' }, { name: pid, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resolution, evidence]
+              properties:
+                resolution: { type: string }
+                evidence: { type: string }
+                sideEffectAttestation: { type: string, enum: [no-side-effect] }
+                note: { type: string }
+      responses:
+        '200': { description: 已驳回, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/workflows/{id}/compensation-actions/{aid}/retry:
+    post:
+      summary: 人工重试补偿动作
+      tags: [补偿]
+      description: 需要权限 `workflow:compensate`。
+      parameters: [{ $ref: '#/components/parameters/intentId' }, { name: aid, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: { reason: { type: string } }
+      responses:
+        '200': { description: 已重试, content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 工作台签发的短票（默认 300s）。claim：tenant/subject/permissions/dataScopes/exp。
+
+  parameters:
+    intentId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+      description: 流程实例 intentId（创建接口返回）
+    seq:
+      name: seq
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+      description: 步骤序号（实例详情的 steps[].seq）
+
+  responses:
+    BadRequest:
+      description: 参数非法
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+    Unauthorized:
+      description: 无票/验票失败（authentication-failed）
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+    Forbidden:
+      description: 已认证但权限不足（permission-denied / wf-permission-denied）或越租户/越数据范围
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+    NotFound:
+      description: 资源不存在或跨租户（同构 404，不泄露存在性）
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+    Conflict:
+      description: |
+        状态/并发冲突。工作流域常见 code：
+        `wf-phase-invalid`、`wf-busy`、`wf-idempotency-conflict`、
+        `wf-approval-not-ready`、`wf-approval-already-decided`、`wf-approval-expired`、
+        `wf-approval-pending-expired`、`wf-approval-snapshot-mismatch`、
+        `wf-self-approval-forbidden`、`wf-workflow-cancelling`
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorBody' } } }
+
+  schemas:
+    Envelope:
+      type: object
+      properties:
+        data: {}
+        meta:
+          type: object
+          properties:
+            requestId: { type: string }
+            callId: { type: string, description: '仅 /v1/** 单工具管道' }
+            connector: { type: object, description: '仅 /v1/**：连接器调用元信息（状态码/耗时，不含凭证）' }
+    ErrorBody:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            requestId: { type: string }
+            detail: { description: '可选的结构化补充' }
+
+    StockLevel:
+      type: object
+      properties:
+        plant: { type: string }
+        materialCode: { type: string }
+        materialName: { type: string }
+        quantity: { type: number }
+        available: { type: number, description: '可用量（阶段 D 起可缺失）' }
+        unit: { type: string }
+        tenant: { type: string }
+    PurchaseOrder:
+      type: object
+      properties:
+        orderNo: { type: string }
+        supplier: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        status: { type: string }
+        updatedAt: { type: string, format: date-time }
+        plant: { type: string }
+        materialCode: { type: string }
+        orderQty: { type: number }
+        tenant: { type: string }
+    KnowledgeHit:
+      type: object
+      properties:
+        documentId: { type: string }
+        title: { type: string }
+        version: { type: integer }
+        chunkRef: { type: string }
+        snippet: { type: string }
+        score: { type: number }
+
+    IntentPhase:
+      type: string
+      enum: [created, materializing, started, start_failed, cancel_requested, cancelled]
+    EngineStatus:
+      type: string
+      nullable: true
+      enum: [running, waiting, blocked, cancelling, cancelled, succeeded, failed, compensating, compensated, null]
+
+    CreateView:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            intentId: { type: string }
+            phase: { $ref: '#/components/schemas/IntentPhase' }
+            idempotentReplay: { type: boolean }
+        meta: { type: object, properties: { requestId: { type: string } } }
+    StartView:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            intentId: { type: string }
+            phase: { $ref: '#/components/schemas/IntentPhase' }
+            engineWorkflowId: { type: string, nullable: true }
+            conflictDetail: { type: string, nullable: true }
+            failureCode: { type: string, nullable: true }
+        meta: { type: object, properties: { requestId: { type: string } } }
+
+    WorkflowSummary:
+      type: object
+      properties:
+        intentId: { type: string }
+        defName: { type: string }
+        defVersion: { type: string }
+        phase: { $ref: '#/components/schemas/IntentPhase' }
+        engineStatus: { $ref: '#/components/schemas/EngineStatus' }
+        createdAt: { type: string, format: date-time }
+        startedAt: { type: string, format: date-time, nullable: true }
+
+    WorkflowDetail:
+      type: object
+      properties:
+        intentId: { type: string }
+        defName: { type: string }
+        defVersion: { type: string }
+        tenant: { type: string }
+        subject: { type: string }
+        phase: { $ref: '#/components/schemas/IntentPhase' }
+        failureCode: { type: string, nullable: true }
+        conflictDetail: { type: string, nullable: true }
+        engineStatus: { $ref: '#/components/schemas/EngineStatus' }
+        engineWorkflowId: { type: string, nullable: true }
+        result: { description: '流程最终业务产出（预设 outputStepSeq 步骤输出；未产出为 null）' }
+        steps:
+          type: array
+          items: { $ref: '#/components/schemas/WorkflowStep' }
+        auditTimeline:
+          type: array
+          items:
+            type: object
+            properties:
+              eventKey: { type: string }
+              kind: { type: string }
+              subject: { type: string }
+              occurredAt: { type: string, format: date-time }
+              reconstructed: { type: integer, enum: [0, 1] }
+              stepId: { type: string, nullable: true }
+              denyCode: { type: string, nullable: true }
+              message: { type: string, nullable: true }
+        auditGaps:
+          type: array
+          items:
+            type: object
+            properties:
+              gapId: { type: string }
+              reason: { type: string }
+              scope: { type: string, nullable: true }
+              status: { type: string, enum: [open, acknowledged] }
+              detectedAt: { type: string, format: date-time }
+        openReconciliations:
+          type: array
+          items:
+            type: object
+            properties:
+              reconciliationId: { type: string }
+              stepId: { type: string, nullable: true }
+              externalSystem: { type: string }
+              dueAt: { type: integer }
+        openAuditGaps:
+          type: array
+          items:
+            type: object
+            properties:
+              gapId: { type: string }
+              reason: { type: string }
+              scope: { type: string, nullable: true }
+
+    WorkflowStep:
+      type: object
+      properties:
+        seq: { type: integer }
+        stepId: { type: string }
+        stepType: { type: string, enum: [domain-tool, compute, approval-gate] }
+        toolName: { type: string, nullable: true }
+        status:
+          type: string
+          enum: [pending, ready, running, waiting, completed, failed, skipped, cancelled, blocked_uncertain, uncertain]
+        dependsOn: { type: array, items: { type: string } }
+        waitReason: { type: string, nullable: true, example: await_approval }
+        conditionExpr: { type: string, nullable: true }
+        conditionResult: { type: boolean, nullable: true }
+        input: { description: '引用解析后的实际入参' }
+        output: { description: '结构化产出' }
+        failureCode: { type: string, nullable: true }
+        attempts:
+          type: array
+          items:
+            type: object
+            properties:
+              callId: { type: string }
+              attemptNo: { type: integer }
+              dispatchState: { type: string }
+              externalRef: { type: string, nullable: true }
+              failureCode: { type: string, nullable: true }
+              idempotencyKey: { type: string, nullable: true }
+
+    Approval:
+      type: object
+      description: 审批实体（ADR-0004 v2 对象模型 + D-3 re-confirmation）
+      properties:
+        approvalId: { type: string, description: 'gate 系列 appr:<wf>:<step>[:r<n>]；re-confirmation 系列 appr:reconf:<writeStep>[:r<n>]' }
+        intentId: { type: string }
+        workflowId: { type: string }
+        stepId: { type: string, nullable: true }
+        stepSeq: { type: integer, nullable: true }
+        objectType: { type: string, enum: [workflow-step, tool-call] }
+        objectId: { type: string, nullable: true }
+        summary: { type: string, nullable: true }
+        snapshotHash: { type: string, nullable: true, description: '被守护写步骤物化参数哈希（canonicalHash）' }
+        expiresAt: { type: string, format: date-time, nullable: true }
+        requiredPermission: { type: string, example: 'workflow:approve' }
+        selfApprovePolicy: { type: string, enum: [forbid, record], description: 'forbid=禁止申请人自决（高风险写操作）' }
+        attemptNo: { type: integer }
+        authzVersion: { type: integer, nullable: true, description: 'M4b 预留，当前恒 null' }
+        tenant: { type: string }
+        applicantSubject: { type: string }
+        status: { type: string, enum: [pending, approved, rejected, cancelled] }
+        decisionId: { type: string, nullable: true }
+        approverSubject: { type: string, nullable: true }
+        reason: { type: string, nullable: true }
+        selfApproved: { type: boolean, nullable: true }
+        decidedAt: { type: string, format: date-time, nullable: true }
+        requestedAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        workflowStatus: { $ref: '#/components/schemas/EngineStatus' }
+
+    DecisionResult:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            approval: { $ref: '#/components/schemas/Approval' }
+            replayed: { type: boolean, description: 'true=幂等重放（未产生新决议/新 attempt）' }
+        meta: { type: object, properties: { requestId: { type: string } } }
+
+security:
+  - bearerAuth: []
+
+tags:
+  - { name: 公共, description: '无认证探针' }
+  - { name: 供应链, description: '业务单工具管道（治理逐次现判）' }
+  - { name: 知识库, description: 'K1 知识库读写' }
+  - { name: 工作流, description: '流程实例生命周期' }
+  - { name: 审批, description: '审批决议/撤销/重新发起/原地重验（ADR-0004 系列）' }
+  - { name: 人工处置, description: '步骤重试/跳过、对账决议、审计缺口确认' }
+  - { name: 补偿, description: 'H3-2 补偿计划与动作' }

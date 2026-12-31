@@ -1,0 +1,68 @@
+services:
+  app:
+    build: .
+    init: true
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=768"
+      BOSS_AGENT_OWNER_PORT: "${BOSS_AGENT_PORT:-8080}"
+      BOSS_AGENT_OWNER_MYSQL_ALLOWED_HOSTS: "${BOSS_AGENT_OWNER_MYSQL_ALLOWED_HOSTS:-demo-mysql}"
+      BOSS_AGENT_OWNER_MYSQL_ALLOW_PRIVATE: "${BOSS_AGENT_OWNER_MYSQL_ALLOW_PRIVATE:-off}"
+      BOSS_AGENT_OWNER_POSTGRES_ALLOWED_HOSTS: "${BOSS_AGENT_OWNER_POSTGRES_ALLOWED_HOSTS:-}"
+      BOSS_AGENT_OWNER_POSTGRES_ALLOW_PRIVATE: "${BOSS_AGENT_OWNER_POSTGRES_ALLOW_PRIVATE:-off}"
+      BOSS_AGENT_KNOWLEDGE_BRIDGE_SECRET: "${BOSS_AGENT_KNOWLEDGE_BRIDGE_SECRET:-}"
+    ports:
+      - "127.0.0.1:${BOSS_AGENT_PORT:-8080}:18080"
+    volumes:
+      - boss-agent-runtime:/app/.runtime
+    depends_on:
+      demo-mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          const port = process.env.BOSS_AGENT_OWNER_PORT
+          Promise.all([
+            fetch('http://127.0.0.1:' + port + '/login'),
+            fetch('http://127.0.0.1:8788/api/health'),
+            fetch('http://127.0.0.1:3080/', {redirect: 'manual'})
+          ]).then(([login, api, harness]) => {
+            process.exit(login.status === 200 && api.ok && harness.status < 500 ? 0 : 1)
+          }).catch(() => process.exit(1))
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 60s
+
+  demo-mysql:
+    image: mysql:8.4
+    mem_limit: 320m
+    # A few synthetic tables, no need for production-sized caches.
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=32M
+      - --innodb-log-buffer-size=4M
+      - --max-connections=25
+      - --table-open-cache=128
+      - --table-definition-cache=400
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: retail
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: demo-pass
+    volumes:
+      - ./docker/mysql/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+      - demo-mysql-data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u demo retail -e 'SELECT 1 FROM order_items LIMIT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+volumes:
+  demo-mysql-data:
+  boss-agent-runtime:

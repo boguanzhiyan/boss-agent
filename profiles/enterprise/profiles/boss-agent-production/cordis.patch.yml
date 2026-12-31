@@ -1,0 +1,20 @@
+# 生产 profile 装配模板（阶段二 2.4，D-1 装配不变量）。
+#
+# 本文件是生产环境的 cordis 装配增量：三道闸在此显式钉死——
+#   ① boss-agent-context-plugin：rejectDevelopmentCaller: true（开发身份注入即 apply 抛错）；
+#   ② boss-agent-policy-plugin：allowedSources 恰为 ['trusted-entry']（治理只信可信入口）；
+#   ③ boss-agent-audit-plugin：生产审计落库。
+# 规则校验：tools/profile-gate（PG-0/PG-1/PG-2/PG-3）。
+# 不得加入 developmentCaller（PG-1 拒绝）；不得放开 allowedSources（PG-3 拒绝）。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+      config:
+        rejectDevelopmentCaller: true
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+      config:
+        allowedSources:
+          - trusted-entry
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js

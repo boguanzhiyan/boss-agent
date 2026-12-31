@@ -1,0 +1,1040 @@
+{
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"slotId\" AS value FROM \"appointment_slots\" s WHERE s.\"slotId\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"deptId\" AS value FROM \"departments\" s WHERE s.\"deptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"roomNo\" AS value FROM \"doctor_schedule\" s WHERE s.\"roomNo\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"doctorId\" AS value FROM \"doctors\" s WHERE s.\"doctorId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": 8
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"atcCode\" AS value FROM \"drugs\" s WHERE s.\"atcCode\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": 12
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"patients\" t0 WHERE t0.\"patientNo\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"visits\" t1 WHERE t1.\"visitNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1 FROM (SELECT DISTINCT s.\"atcCode\" AS value FROM \"drugs\" s WHERE s.\"atcCode\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "covered_0": 0,
+    "covered_1": 0
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE t.\"visitId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"batchId\" AS value FROM \"import_batches\" s WHERE s.\"batchId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 0
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"import_batches\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"resultId\" AS value FROM \"lab_results\" s WHERE s.\"resultId\" IS NOT NULL) d": {
+    "distinct_values": 13,
+    "missing": 13
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"panelCode\" AS value FROM \"lab_results\" s WHERE s.\"panelCode\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"drugs\" t0 WHERE t0.\"atcCode\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"patients\" t1 WHERE t1.\"patientNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"visits\" t2 WHERE t2.\"visitNo\" = d.value) THEN 1 ELSE 0 END) AS covered_2 FROM (SELECT DISTINCT s.\"panelCode\" AS value FROM \"lab_results\" s WHERE s.\"panelCode\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "covered_0": 0,
+    "covered_1": 0,
+    "covered_2": 0
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operatorId\" AS value FROM \"lab_results\" s WHERE s.\"operatorId\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "missing": 6
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 0
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"homeDeptId\" AS value FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"prescriptionId\" AS value FROM \"prescriptions\" s WHERE s.\"prescriptionId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"import_batches\" t WHERE t.\"batchId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"courseNo\" AS value FROM \"prescriptions\" s WHERE s.\"courseNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": 9
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE t.\"visitId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"courseNo\" AS value FROM \"prescriptions\" s WHERE s.\"courseNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": 0
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referralId\" AS value FROM \"referrals\" s WHERE s.\"referralId\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": 20
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"duplicateOfNo\" AS value FROM \"referrals\" s WHERE s.\"duplicateOfNo\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"exceptionId\" AS value FROM \"schedule_exceptions\" s WHERE s.\"exceptionId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"mirrorId\" AS value FROM \"visit_mirrors\" s WHERE s.\"mirrorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": 5
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"import_batches\" t WHERE t.\"batchId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitId\" AS value FROM \"visits\" s WHERE s.\"visitId\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 37
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE t.\"slotId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE t.\"deptId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE t.\"doctorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE t.\"drugCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"lab_results\" t WHERE t.\"resultId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE t.\"patientId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"prescriptions\" t WHERE t.\"prescriptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"referrals\" t WHERE t.\"referralId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"schedule_exceptions\" t WHERE t.\"exceptionId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"visit_mirrors\" t WHERE t.\"mirrorId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"visitNo\" AS value FROM \"visits\" s WHERE s.\"visitNo\" IS NOT NULL) d": {
+    "distinct_values": 40,
+    "missing": 40
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"deptId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"deptId\" IS NOT NULL THEN s.\"deptId\" END) AS distinct_keys, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"appointment_slots\" s": {
+    "total": 4,
+    "nulls": 0,
+    "distinct_keys": 3,
+    "nonnull_rows": 4
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"deptId\" IS NOT NULL THEN t.\"deptId\" END) AS distinct_keys, SUM(CASE WHEN t.\"deptId\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"departments\" t": {
+    "total": 5,
+    "distinct_keys": 5,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"appointment_slots\" s WHERE NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"deptId\") FROM \"appointment_slots\" s WHERE s.\"deptId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"patient_id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"patient_id\" IS NOT NULL THEN s.\"patient_id\" END) AS distinct_keys, SUM(CASE WHEN s.\"patient_id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"audit_events\" s": {
+    "total": 0,
+    "nulls": null,
+    "distinct_keys": 0,
+    "nonnull_rows": null
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"patientId\" IS NOT NULL THEN t.\"patientId\" END) AS distinct_keys, SUM(CASE WHEN t.\"patientId\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"patients\" t": {
+    "total": 40,
+    "distinct_keys": 40,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patient_id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"audit_events\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patient_id\" = t.\"patientId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patient_id\") FROM \"audit_events\" s WHERE s.\"patient_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patient_id\" = t.\"patientId\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"patientNo\" IS NOT NULL THEN t.\"patientNo\" END) AS distinct_keys, SUM(CASE WHEN t.\"patientNo\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"patients\" t": {
+    "total": 40,
+    "distinct_keys": 40,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patient_id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"audit_events\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patient_id\" = t.\"patientNo\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patient_id\") FROM \"audit_events\" s WHERE s.\"patient_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patient_id\" = t.\"patientNo\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"doctorId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"doctorId\" IS NOT NULL THEN s.\"doctorId\" END) AS distinct_keys, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"doctor_schedule\" s": {
+    "total": 9,
+    "nulls": 0,
+    "distinct_keys": 8,
+    "nonnull_rows": 9
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"doctorId\" IS NOT NULL THEN t.\"doctorId\" END) AS distinct_keys, SUM(CASE WHEN t.\"doctorId\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"doctors\" t": {
+    "total": 8,
+    "distinct_keys": 8,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"doctor_schedule\" s WHERE NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE s.\"doctorId\" = t.\"doctorId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"doctorId\") FROM \"doctor_schedule\" s WHERE s.\"doctorId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"doctors\" t WHERE s.\"doctorId\" = t.\"doctorId\")) matched": {
+    "matched_keys": 8
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"deptId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"deptId\" IS NOT NULL THEN s.\"deptId\" END) AS distinct_keys, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"doctors\" s": {
+    "total": 8,
+    "nulls": 0,
+    "distinct_keys": 5,
+    "nonnull_rows": 8
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"doctors\" s WHERE NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"deptId\") FROM \"doctors\" s WHERE s.\"deptId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")) matched": {
+    "matched_keys": 5
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"drugCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"drugCode\" IS NOT NULL THEN s.\"drugCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"drugCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"drugs\" s": {
+    "total": 12,
+    "nulls": 0,
+    "distinct_keys": 12,
+    "nonnull_rows": 12
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"atcCode\" IS NOT NULL THEN t.\"atcCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"atcCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"drugs\" t": {
+    "total": 12,
+    "distinct_keys": 12,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"drugCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"drugs\" s WHERE NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE s.\"drugCode\" = t.\"atcCode\")": {
+    "unmatched": 12,
+    "orphans": 12
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"drugCode\") FROM \"drugs\" s WHERE s.\"drugCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"drugs\" t WHERE s.\"drugCode\" = t.\"atcCode\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"visitNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"visitNo\" IS NOT NULL THEN s.\"visitNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"visitNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"lab_results\" s": {
+    "total": 13,
+    "nulls": 2,
+    "distinct_keys": 11,
+    "nonnull_rows": 11
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"visitNo\" IS NOT NULL THEN t.\"visitNo\" END) AS distinct_keys, SUM(CASE WHEN t.\"visitNo\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"visits\" t": {
+    "total": 40,
+    "distinct_keys": 40,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"visitNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"lab_results\" s WHERE NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"visitNo\" = t.\"visitNo\")": {
+    "unmatched": 2,
+    "orphans": 0
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"visitNo\") FROM \"lab_results\" s WHERE s.\"visitNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"visitNo\" = t.\"visitNo\")) matched": {
+    "matched_keys": 11
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"patientId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"patientId\" IS NOT NULL THEN s.\"patientId\" END) AS distinct_keys, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"patients\" s": {
+    "total": 40,
+    "nulls": 0,
+    "distinct_keys": 40,
+    "nonnull_rows": 40
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"patients\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientNo\")": {
+    "unmatched": 40,
+    "orphans": 40
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patientId\") FROM \"patients\" s WHERE s.\"patientId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientNo\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"patientNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"patientNo\" IS NOT NULL THEN s.\"patientNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"patientNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"patients\" s": {
+    "total": 40,
+    "nulls": 0,
+    "distinct_keys": 40,
+    "nonnull_rows": 40
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patientNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"patients\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientNo\" = t.\"patientId\")": {
+    "unmatched": 40,
+    "orphans": 40
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patientNo\") FROM \"patients\" s WHERE s.\"patientNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientNo\" = t.\"patientId\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"visitNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"visitNo\" IS NOT NULL THEN s.\"visitNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"visitNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"prescriptions\" s": {
+    "total": 20,
+    "nulls": 0,
+    "distinct_keys": 20,
+    "nonnull_rows": 20
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"visitNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"prescriptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"visitNo\" = t.\"visitNo\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"visitNo\") FROM \"prescriptions\" s WHERE s.\"visitNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"visitNo\" = t.\"visitNo\")) matched": {
+    "matched_keys": 20
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"drugCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"drugCode\" IS NOT NULL THEN s.\"drugCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"drugCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"prescriptions\" s": {
+    "total": 20,
+    "nulls": 0,
+    "distinct_keys": 12,
+    "nonnull_rows": 20
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"drugCode\" IS NOT NULL THEN t.\"drugCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"drugCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"drugs\" t": {
+    "total": 12,
+    "distinct_keys": 12,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"drugCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"prescriptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE s.\"drugCode\" = t.\"drugCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"drugCode\") FROM \"prescriptions\" s WHERE s.\"drugCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"drugs\" t WHERE s.\"drugCode\" = t.\"drugCode\")) matched": {
+    "matched_keys": 12
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"drugCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"prescriptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"drugs\" t WHERE s.\"drugCode\" = t.\"atcCode\")": {
+    "unmatched": 20,
+    "orphans": 20
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"drugCode\") FROM \"prescriptions\" s WHERE s.\"drugCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"drugs\" t WHERE s.\"drugCode\" = t.\"atcCode\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"patientId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"patientId\" IS NOT NULL THEN s.\"patientId\" END) AS distinct_keys, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"referrals\" s": {
+    "total": 20,
+    "nulls": 0,
+    "distinct_keys": 20,
+    "nonnull_rows": 20
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"referrals\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientId\")": {
+    "unmatched": 1,
+    "orphans": 1
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patientId\") FROM \"referrals\" s WHERE s.\"patientId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientId\")) matched": {
+    "matched_keys": 19
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"referrals\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientNo\")": {
+    "unmatched": 20,
+    "orphans": 20
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patientId\") FROM \"referrals\" s WHERE s.\"patientId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientNo\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"deptId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"deptId\" IS NOT NULL THEN s.\"deptId\" END) AS distinct_keys, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"referrals\" s": {
+    "total": 20,
+    "nulls": 0,
+    "distinct_keys": 4,
+    "nonnull_rows": 20
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"referrals\" s WHERE NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")": {
+    "unmatched": 1,
+    "orphans": 1
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"deptId\") FROM \"referrals\" s WHERE s.\"deptId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"batchId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"batchId\" IS NOT NULL THEN s.\"batchId\" END) AS distinct_keys, SUM(CASE WHEN s.\"batchId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"referrals\" s": {
+    "total": 20,
+    "nulls": 0,
+    "distinct_keys": 3,
+    "nonnull_rows": 20
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"batchId\" IS NOT NULL THEN t.\"batchId\" END) AS distinct_keys, SUM(CASE WHEN t.\"batchId\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"import_batches\" t": {
+    "total": 3,
+    "distinct_keys": 3,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"batchId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"referrals\" s WHERE NOT EXISTS (SELECT 1 FROM \"import_batches\" t WHERE s.\"batchId\" = t.\"batchId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"batchId\") FROM \"referrals\" s WHERE s.\"batchId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"import_batches\" t WHERE s.\"batchId\" = t.\"batchId\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"doctorId\" IS NULL OR s.\"weekday\" IS NULL THEN 1 ELSE 0 END) AS nulls, (SELECT COUNT(*) FROM (SELECT DISTINCT s.\"doctorId\", s.\"weekday\" FROM \"schedule_exceptions\" s WHERE s.\"doctorId\" IS NOT NULL AND s.\"weekday\" IS NOT NULL) _distinct_keys) AS distinct_keys, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL AND s.\"weekday\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"schedule_exceptions\" s": {
+    "total": 3,
+    "nulls": 0,
+    "distinct_keys": 3,
+    "nonnull_rows": 3
+  },
+  "SELECT COUNT(*) AS total, (SELECT COUNT(*) FROM (SELECT DISTINCT t.\"doctorId\", t.\"weekday\" FROM \"doctor_schedule\" t WHERE t.\"doctorId\" IS NOT NULL AND t.\"weekday\" IS NOT NULL) _distinct_keys) AS distinct_keys, SUM(CASE WHEN t.\"doctorId\" IS NULL OR t.\"weekday\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"doctor_schedule\" t": {
+    "total": 9,
+    "distinct_keys": 9,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL AND s.\"weekday\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"schedule_exceptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"doctor_schedule\" t WHERE s.\"doctorId\" = t.\"doctorId\" AND s.\"weekday\" = t.\"weekday\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"doctorId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"doctorId\" IS NOT NULL THEN s.\"doctorId\" END) AS distinct_keys, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"schedule_exceptions\" s": {
+    "total": 3,
+    "nulls": 0,
+    "distinct_keys": 3,
+    "nonnull_rows": 3
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"schedule_exceptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE s.\"doctorId\" = t.\"doctorId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"doctorId\") FROM \"schedule_exceptions\" s WHERE s.\"doctorId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"doctors\" t WHERE s.\"doctorId\" = t.\"doctorId\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"visitNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"visitNo\" IS NOT NULL THEN s.\"visitNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"visitNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"visit_mirrors\" s": {
+    "total": 5,
+    "nulls": 0,
+    "distinct_keys": 3,
+    "nonnull_rows": 5
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"visitNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"visit_mirrors\" s WHERE NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"visitNo\" = t.\"visitNo\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"visitNo\") FROM \"visit_mirrors\" s WHERE s.\"visitNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"visitNo\" = t.\"visitNo\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"patientId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"patientId\" IS NOT NULL THEN s.\"patientId\" END) AS distinct_keys, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"visits\" s": {
+    "total": 40,
+    "nulls": 0,
+    "distinct_keys": 40,
+    "nonnull_rows": 40
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"visits\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patientId\") FROM \"visits\" s WHERE s.\"patientId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientId\")) matched": {
+    "matched_keys": 40
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"patientId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"visits\" s WHERE NOT EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientNo\")": {
+    "unmatched": 40,
+    "orphans": 40
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"patientId\") FROM \"visits\" s WHERE s.\"patientId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"patients\" t WHERE s.\"patientId\" = t.\"patientNo\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"doctorId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"doctorId\" IS NOT NULL THEN s.\"doctorId\" END) AS distinct_keys, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"visits\" s": {
+    "total": 40,
+    "nulls": 0,
+    "distinct_keys": 7,
+    "nonnull_rows": 40
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"doctorId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"visits\" s WHERE NOT EXISTS (SELECT 1 FROM \"doctors\" t WHERE s.\"doctorId\" = t.\"doctorId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"doctorId\") FROM \"visits\" s WHERE s.\"doctorId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"doctors\" t WHERE s.\"doctorId\" = t.\"doctorId\")) matched": {
+    "matched_keys": 7
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"slotId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"slotId\" IS NOT NULL THEN s.\"slotId\" END) AS distinct_keys, SUM(CASE WHEN s.\"slotId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"visits\" s": {
+    "total": 40,
+    "nulls": 0,
+    "distinct_keys": 4,
+    "nonnull_rows": 40
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"slotId\" IS NOT NULL THEN t.\"slotId\" END) AS distinct_keys, SUM(CASE WHEN t.\"slotId\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"appointment_slots\" t": {
+    "total": 4,
+    "distinct_keys": 4,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"slotId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"visits\" s WHERE NOT EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE s.\"slotId\" = t.\"slotId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"slotId\") FROM \"visits\" s WHERE s.\"slotId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"appointment_slots\" t WHERE s.\"slotId\" = t.\"slotId\")) matched": {
+    "matched_keys": 4
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"deptId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"deptId\" IS NOT NULL THEN s.\"deptId\" END) AS distinct_keys, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"visits\" s": {
+    "total": 40,
+    "nulls": 16,
+    "distinct_keys": 5,
+    "nonnull_rows": 24
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"deptId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"visits\" s WHERE NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")": {
+    "unmatched": 16,
+    "orphans": 0
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"deptId\") FROM \"visits\" s WHERE s.\"deptId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"deptId\" = t.\"deptId\")) matched": {
+    "matched_keys": 5
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"batchId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"batchId\" IS NOT NULL THEN s.\"batchId\" END) AS distinct_keys, SUM(CASE WHEN s.\"batchId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"import_batches\" s": {
+    "total": 3,
+    "nulls": 0,
+    "distinct_keys": 3,
+    "nonnull_rows": 3
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"visitId\" IS NOT NULL THEN t.\"visitId\" END) AS distinct_keys, SUM(CASE WHEN t.\"visitId\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"visits\" t": {
+    "total": 40,
+    "distinct_keys": 40,
+    "null_keys": 0
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"batchId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"import_batches\" s WHERE NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"batchId\" = t.\"visitId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"batchId\") FROM \"import_batches\" s WHERE s.\"batchId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"batchId\" = t.\"visitId\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"homeDeptId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"homeDeptId\" IS NOT NULL THEN s.\"homeDeptId\" END) AS distinct_keys, SUM(CASE WHEN s.\"homeDeptId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"patients\" s": {
+    "total": 40,
+    "nulls": 6,
+    "distinct_keys": 5,
+    "nonnull_rows": 34
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"homeDeptId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"patients\" s WHERE NOT EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"homeDeptId\" = t.\"deptId\")": {
+    "unmatched": 6,
+    "orphans": 0
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"homeDeptId\") FROM \"patients\" s WHERE s.\"homeDeptId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"departments\" t WHERE s.\"homeDeptId\" = t.\"deptId\")) matched": {
+    "matched_keys": 5
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"courseNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"courseNo\" IS NOT NULL THEN s.\"courseNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"courseNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"prescriptions\" s": {
+    "total": 20,
+    "nulls": 0,
+    "distinct_keys": 12,
+    "nonnull_rows": 20
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"courseNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"prescriptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"courseNo\" = t.\"visitId\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"courseNo\") FROM \"prescriptions\" s WHERE s.\"courseNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"visits\" t WHERE s.\"courseNo\" = t.\"visitId\")) matched": {
+    "matched_keys": 12
+  }
+}

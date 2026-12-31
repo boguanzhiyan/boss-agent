@@ -1,0 +1,684 @@
+{
+  "connectorKind": "postgres",
+  "sourceId": "boss-agent-erp-pg",
+  "capturedAt": "2026-11-24T00:00:00.000Z",
+  "tables": [
+    {
+      "name": "bom_headers",
+      "columns": [
+        {
+          "name": "product_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "engineering_status",
+          "dataType": "text",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [
+        "product_id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "bom_items",
+      "columns": [
+        {
+          "name": "product_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "line_no",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "uom",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "substitutes",
+          "dataType": "jsonb",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [
+        "product_id",
+        "line_no"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "material_availability",
+      "columns": [
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "stock_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "reserved_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "in_transit_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "effective_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "quality_status",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "usable",
+          "dataType": "boolean",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "hold_id",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "demands",
+          "dataType": "jsonb",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [
+        "material_id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "material_batches",
+      "columns": [
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "batch_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "total_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "quality_status",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "frozen_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "usable_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "inspection_id",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "wip",
+          "dataType": "jsonb",
+          "nullable": true
+        },
+        {
+          "name": "hold_id",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "reserved_for",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "supplier_id",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "eta",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "delay_days",
+          "dataType": "integer",
+          "nullable": true
+        },
+        {
+          "name": "delivery_status",
+          "dataType": "text",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [
+        "material_id",
+        "batch_no"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "materials_stock",
+      "columns": [
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "stock_qty",
+          "dataType": "integer",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "material_id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "mps_plans",
+      "columns": [
+        {
+          "name": "plan_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "production_order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "unit_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "delivery_node",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "planned_delivery_date",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "projected_kit_date",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "dataType": "text",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "plan_no"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "mrp_requirements",
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "required_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "uom",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "window_end",
+          "dataType": "text",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "plan_entries",
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "parent_order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "seq",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "entry_order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "window_start",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "window_end",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "dataType": "text",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "pre_locks",
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "production_order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "unit_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "batch_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "locked_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "still_usable_qty",
+          "dataType": "integer",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "production_orders",
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "work_order_no",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "unit_no",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "product_name",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "priority",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "quantity",
+          "dataType": "integer",
+          "nullable": true
+        },
+        {
+          "name": "uom",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "delivery_node",
+          "dataType": "text",
+          "nullable": true
+        },
+        {
+          "name": "planned_start",
+          "dataType": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "planned_end",
+          "dataType": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "requirement_window_end",
+          "dataType": "text",
+          "nullable": true
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "purchase_inbound",
+      "columns": [
+        {
+          "name": "purchase_order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "original_eta",
+          "dataType": "timestamp with time zone",
+          "nullable": true
+        },
+        {
+          "name": "eta",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "delay_days",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "delivery_status",
+          "dataType": "text",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "purchase_order_id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "quality_inspections",
+      "columns": [
+        {
+          "name": "inspection_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "batch_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "result",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "inspected_at",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        },
+        {
+          "name": "responsible_dept",
+          "dataType": "text",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "inspection_id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "reservations",
+      "columns": [
+        {
+          "name": "business_key",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "reserved_at",
+          "dataType": "timestamp with time zone",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "business_key"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "scenario_facts",
+      "columns": [
+        {
+          "name": "production_order_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "order_block",
+          "dataType": "jsonb",
+          "nullable": false
+        },
+        {
+          "name": "plan_block",
+          "dataType": "jsonb",
+          "nullable": false
+        },
+        {
+          "name": "requirement_block",
+          "dataType": "jsonb",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "production_order_id"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "stock_occupations",
+      "columns": [
+        {
+          "name": "material_id",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "batch_no",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "occupied_qty",
+          "dataType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "occupied_by",
+          "dataType": "text",
+          "nullable": false
+        },
+        {
+          "name": "occupier_priority",
+          "dataType": "text",
+          "nullable": false
+        }
+      ],
+      "primaryKey": [
+        "material_id",
+        "batch_no"
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    }
+  ]
+}

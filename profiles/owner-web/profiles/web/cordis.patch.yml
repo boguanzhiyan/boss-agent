@@ -1,0 +1,11 @@
+- insert:
+    - id: boss-agent-owner-ui
+      name: ../../../../plugins/boss-agent-web-ui/lib/index.js
+    - id: ui-settings-models
+      name: '@deepseek-ai/dsh-client-ui-settings-models'
+      config:
+        credentialOnboarding: false
+    - id: ui-settings-general
+      name: '@deepseek-ai/dsh-client-ui-settings-general'
+      config:
+        welcomeNoticeVersion: '2026-08-13.1'

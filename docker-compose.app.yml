@@ -1,0 +1,3 @@
+# 保留早期版本的 -f docker-compose.app.yml 入口。
+include:
+  - docker-compose.yml

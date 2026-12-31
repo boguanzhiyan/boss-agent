@@ -1,0 +1,99 @@
+{
+  "datasetId": "clinic-sqlite-2026-12-11",
+  "domain": "社区医疗诊所（SQLite 3 / node:sqlite 文件库）",
+  "connectionRef": "clinic-sqlite（由本目录 schema.sql + seed.sql 可重建；数据库文件不进仓库）",
+  "capturedAt": "2026-12-11",
+  "schemaSnapshot": "schema-snapshot.json",
+  "profileRecording": "profile-recording.json",
+  "notes": [
+    "黄金标签由「业务语义 + 数据实测」共同确定，不由引擎产出反推（同 erp-demo / retail-mysql 口径）。判定状态是在本数据集声明阈值 + W3 策略下的期望档位：业务真值应为 accepted 的关系若被门槛挡住，就写成被挡住后的档位并附 blockedBy / knownGap。",
+    "本数据集是批次 3a 的脏数据集（方案 docs/plans/nl-onboarding-fidelity-polish-plan.md §3）：设计目标是给 0.95–1.00 区间提供真实区分度，供阈值标定用；建集本身不改引擎判定逻辑（apps/owner-web/src/integration/ 零改动）。",
+    "领域刻意选了与前两个数据集（离散制造 ERP、零售电商）都不同的社区医疗诊所：挂号-就诊-处方-检验主链 + 排班/转诊/导入批次辅链。",
+    "脏数据形态清单：空值率阶梯（patients.homeDeptId 15% / lab_results.visitNo 15% / visits.deptId 40% / 0% 干净对照）、孤儿键（referrals.patientId 与 referrals.deptId 各 1 个孤儿）、重复键（visit_mirrors.visitNo 源侧 5 行 3 值）、小样本表（appointment_slots 4 行、import_batches 3 行、departments 5 行恰在门槛上）、复合键（doctor_schedule 主键 (doctorId, weekday) 及其子表）、值域巧合陷阱（courseNo / batchId 取值与 visits.visitId 重叠）。",
+    "已知缺口（knownGap，本轮不修引擎）：schedule_exceptions → doctor_schedule 的复合键候选（R3）在 SQLite 方言下探针失败——coverageSql 的 SELECT DISTINCT (a,b) 行构造触发 \"row value misused\"（PG 合法、SQLite/MySQL 拒绝）。这是引擎方言缺陷的真实回归探针，留给后续方言修复；修复后该候选应能 accepted。",
+    "已知缺口（knownGap，召回缺口不算误报）：referrals.duplicateOfNo 是「重复登记指向的单号」，4/20 行取值落在 visits.visitNo——真实的部分引用，但列名无令牌、非 _code 形态，引擎完全不生成候选（仅以缺失维度形态出现）。与 retail 的 LegacyCustomerRef.CustCode（值域兜底可救）不同，本列连值域兜底路径都没有，记录为召回缺口。",
+    "引擎对 patients.patientId / referrals.patientId 等被拒候选的源列会反报缺失维度（被拒即视为未满足）：referrals.patientId 与 referrals.deptId 是被孤儿污染的真实关系列，业务上不是缺失维度；黄金标签按引擎口径如实声明并加注，作为「孤儿键→拒绝→缺失维度反报」链路的标定观察点。",
+    "阈值沿用 W2 草案；minSampleRows=5 按连接级声明（同 retail-mysql 口径），全局默认仍为 20。",
+    "探针录像来自真实数据面：经产品 createSqliteAdapter 受控只读查询（SELECT-only 校验、maxRows=1、query_only）执行引擎产出的全部语句，语句→回包原样映射；回放测试用录像重跑引擎，断言逐字节一致。"
+  ],
+  "thresholds": {
+    "keyUniquenessMin": 0.99,
+    "matchRateRequiredMin": 0.98,
+    "matchRateOptionalMin": 0.95,
+    "nullRateMaxRequired": 0.02,
+    "minSampleRows": 5,
+    "status": "候选值：沿用 W2 草案，未上升为通用默认标准"
+  },
+  "expected": {
+    "entities": [
+      { "table": "departments", "primaryKey": ["deptId"], "note": "5 行：恰在 minSampleRows=5 门槛上（=5 不拦截）——门槛边界观察表" },
+      { "table": "doctors", "primaryKey": ["doctorId"] },
+      { "table": "patients", "primaryKey": ["patientId"], "note": "patientNo 是 UNIQUE 业务键（MRN 编号）" },
+      { "table": "visits", "primaryKey": ["visitId"], "note": "visitId 是 INTEGER PRIMARY KEY AUTOINCREMENT（rowid 别名）；visitNo 是 UNIQUE 业务键" },
+      { "table": "prescriptions", "primaryKey": ["prescriptionId"] },
+      { "table": "drugs", "primaryKey": ["drugCode"], "note": "atcCode 是 UNIQUE 列，指向库外 ATC 字典" },
+      { "table": "lab_results", "primaryKey": ["resultId"] },
+      { "table": "appointment_slots", "primaryKey": ["slotId"], "note": "4 行 < minSampleRows=5：小样本表" },
+      { "table": "doctor_schedule", "primaryKey": ["doctorId", "weekday"], "note": "复合主键；无单列键" },
+      { "table": "schedule_exceptions", "primaryKey": ["exceptionId"] },
+      { "table": "referrals", "primaryKey": ["referralId"] },
+      { "table": "visit_mirrors", "primaryKey": ["mirrorId"], "note": "补录镜像表：visitNo 源侧有重复（5 行 3 值）" },
+      { "table": "import_batches", "primaryKey": ["batchId"], "note": "3 行 < minSampleRows=5：小样本表" },
+      { "table": "audit_events", "primaryKey": ["eventId"], "note": "空表（0 行）：任何出自它的关系只能 unverified" }
+    ],
+    "relationships": [
+      { "sourceTable": "doctors", "sourceColumns": ["deptId"], "targetTable": "departments", "targetColumns": ["deptId"], "status": "accepted", "cardinality": "N:1", "optionality": "required", "note": "空值率阶梯 0% 档：干净必选引用对照" },
+      { "sourceTable": "visits", "sourceColumns": ["patientId"], "targetTable": "patients", "targetColumns": ["patientId"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "visits", "sourceColumns": ["doctorId"], "targetTable": "doctors", "targetColumns": ["doctorId"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "prescriptions", "sourceColumns": ["visitNo"], "targetTable": "visits", "targetColumns": ["visitNo"], "status": "accepted", "cardinality": "N:1", "optionality": "required", "knownGap": "目标列 visitNo 是 UNIQUE 而不是声明主键（延续 retail 的 UNIQUE 目标口径）" },
+      { "sourceTable": "prescriptions", "sourceColumns": ["drugCode"], "targetTable": "drugs", "targetColumns": ["drugCode"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "appointment_slots", "sourceColumns": ["deptId"], "targetTable": "departments", "targetColumns": ["deptId"], "status": "accepted", "cardinality": "N:1", "optionality": "required", "note": "源表 4 行、目标表 5 行：双向都贴着 minSampleRows=5 门槛（4<5 拦源侧引用、5=5 放行本条）——门槛数值敏感性的直接观察点" },
+      { "sourceTable": "doctor_schedule", "sourceColumns": ["doctorId"], "targetTable": "doctors", "targetColumns": ["doctorId"], "status": "accepted", "cardinality": "N:1", "optionality": "required", "note": "复合主键的成员列单列引用：复合键表不阻止其成员列被独立发现" },
+      { "sourceTable": "schedule_exceptions", "sourceColumns": ["doctorId"], "targetTable": "doctors", "targetColumns": ["doctorId"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "visit_mirrors", "sourceColumns": ["visitNo"], "targetTable": "visits", "targetColumns": ["visitNo"], "status": "accepted", "cardinality": "N:1", "optionality": "required", "note": "补录镜像行的 visitNo 确实指向原就诊；源侧键有重复（5 行 3 值）不破坏「目标键唯一 + 全行匹配」的判定——重复键应影响的是基数语义而非通过/拒绝" },
+      { "sourceTable": "lab_results", "sourceColumns": ["visitNo"], "targetTable": "visits", "targetColumns": ["visitNo"], "status": "needs_review", "cardinality": "N:1", "optionality": "optional", "blockedBy": "稀疏可选策略（空值率 15% > 0.02，非空子集匹配率 1.000）", "note": "业务上是真实可选关系；检验报告允许无就诊关联（外送检验）" },
+      { "sourceTable": "visits", "sourceColumns": ["deptId"], "targetTable": "departments", "targetColumns": ["deptId"], "status": "needs_review", "cardinality": "N:1", "optionality": "optional", "blockedBy": "稀疏可选策略（空值率 40% > 0.02，非空子集匹配率 1.000）", "note": "业务上是真实可选关系；分诊未登记的 40% 是脏数据高档" },
+      { "sourceTable": "patients", "sourceColumns": ["homeDeptId"], "targetTable": "departments", "targetColumns": ["deptId"], "status": "needs_review", "cardinality": "N:1", "optionality": "optional", "blockedBy": "稀疏可选策略（空值率 15% > 0.02，非空子集匹配率 1.000）", "note": "建档科室可选填：15% 中档阶梯" },
+      { "sourceTable": "visits", "sourceColumns": ["slotId"], "targetTable": "appointment_slots", "targetColumns": ["slotId"], "status": "needs_review", "cardinality": "N:1", "optionality": "required", "blockedBy": "minSampleRows=5（目标表 4 行）", "note": "业务上是必选关系（每就诊必有号源）；目标表太小，唯一性结论不可靠" },
+      { "sourceTable": "import_batches", "sourceColumns": ["batchId"], "targetTable": "visits", "targetColumns": ["visitId"], "status": "needs_review", "optionality": "required", "note": "值域巧合陷阱的期望处置：batchId 取值 1..3 全部落在 visitId 1..40 内，值域兜底生成候选，仅值域证据封顶 needs_review；业务上 import_batches 是数据导入记录，与就诊无关——不得 accepted" },
+      { "sourceTable": "prescriptions", "sourceColumns": ["courseNo"], "targetTable": "visits", "targetColumns": ["visitId"], "status": "needs_review", "optionality": "required", "note": "值域巧合陷阱的期望处置：疗程号 1..12 全部落在 visitId 1..40 内；业务上疗程是库外「治疗疗程」概念——不得 accepted" },
+      { "sourceTable": "audit_events", "sourceColumns": ["patient_id"], "targetTable": "patients", "targetColumns": ["patientId"], "status": "unverified", "optionality": "required", "note": "audit_events 是空表：只能给结构证据，不得自动发布" },
+      { "sourceTable": "audit_events", "sourceColumns": ["patient_id"], "targetTable": "patients", "targetColumns": ["patientNo"], "status": "unverified", "optionality": "required", "note": "同一列命中目标的两个声明键（主键 + UNIQUE 业务键）：空表时两个候选都只能 unverified" },
+      { "sourceTable": "referrals", "sourceColumns": ["patientId"], "targetTable": "patients", "targetColumns": ["patientId"], "status": "rejected", "cardinality": "N:1", "optionality": "required", "blockedBy": "必选匹配率下限 0.98（RF-013 的 P041 是已迁档患者：matchRate 19/20 = 0.950）", "note": "业务上是真实必选关系、被 1 个孤儿键污染到恰好 0.95——判定矩阵边界的标定锚点：必选下限取 0.95 时本条翻成 accepted，取 0.98 时拒绝。engine-result 里它同时以缺失维度形态出现（被拒即未满足）" },
+      { "sourceTable": "referrals", "sourceColumns": ["deptId"], "targetTable": "departments", "targetColumns": ["deptId"], "status": "rejected", "cardinality": "N:1", "optionality": "required", "blockedBy": "必选匹配率下限 0.98（RF-013 的 D06 是已撤销科室：matchRate 19/20 = 0.950）；另目标表 5 行恰在 minSampleRows 门槛上", "note": "与 patientId 同为 0.95 边界的跨域复核锚点；若先放宽匹配率下限，本条会先撞小样本门槛——两个门槛的叠加顺序观察点" }
+    ],
+    "negativeTraps": [
+      { "sourceTable": "patients", "sourceColumns": ["patientId"], "targetTable": "patients", "targetColumns": ["patientNo"], "note": "命名令牌巧合：patient_id 的令牌 patient 命中表 patients，对 UNIQUE 业务键生成候选；两列取值空间完全不相交，数据面直接拒绝" },
+      { "sourceTable": "patients", "sourceColumns": ["patientNo"], "targetTable": "patients", "targetColumns": ["patientId"], "note": "同上反向：patient_no 令牌命中，业务上病案号不引用内部主键" },
+      { "sourceTable": "visits", "sourceColumns": ["patientId"], "targetTable": "patients", "targetColumns": ["patientNo"], "note": "令牌巧合：真实方向是 patientId → patientId（主键），patientNo 是另一套编号体系" },
+      { "sourceTable": "referrals", "sourceColumns": ["patientId"], "targetTable": "patients", "targetColumns": ["patientNo"], "note": "令牌巧合：与正关系同源列的竞争目标，数据面 0 匹配拒绝" },
+      { "sourceTable": "drugs", "sourceColumns": ["drugCode"], "targetTable": "drugs", "targetColumns": ["atcCode"], "note": "令牌 + UNIQUE 目标巧合：drug_code 的令牌 drug 命中表 drugs 后对该表所有单列键生成候选；药品编码与 ATC 编码语义无关" },
+      { "sourceTable": "prescriptions", "sourceColumns": ["drugCode"], "targetTable": "drugs", "targetColumns": ["atcCode"], "note": "同上：处方上的药品编码不应指向 ATC 分类键" },
+      { "sourceTable": "import_batches", "sourceColumns": ["batchId"], "targetTable": "visits", "targetColumns": ["visitId"], "note": "值域巧合：导入批次 1..3 与 visitId 1..40 重叠；期望档位 needs_review（仅值域证据封顶），不得 accepted" },
+      { "sourceTable": "prescriptions", "sourceColumns": ["courseNo"], "targetTable": "visits", "targetColumns": ["visitId"], "note": "值域巧合：疗程号 1..12 与 visitId 重叠；期望档位 needs_review，不得 accepted" },
+      { "sourceTable": "referrals", "sourceColumns": ["batchId"], "targetTable": "import_batches", "targetColumns": ["batchId"], "note": "值域巧合：转诊批次指向库外批次系统，取值 1..3 恰与导入批次表重合；期望档位 needs_review（小样本 + 仅值域证据），不得 accepted" },
+      { "sourceTable": "visits", "sourceColumns": ["visitNo"], "targetTable": "visits", "targetColumns": ["visitId"], "note": "类型陷阱：业务键（TEXT）不得被当成代理键（INTEGER）；引擎按列类型不兼容直接跳过（skipped 而非 rejected）" }
+    ],
+    "missingDimensions": [
+      { "column": "doctor_schedule.roomNo", "note": "诊室主数据缺失；room_no 形态，归一化后识别" },
+      { "column": "lab_results.panelCode", "note": "检验项目字典缺失（库外字典）：CBC/LFT/RFT 指向 LIS 字典" },
+      { "column": "lab_results.operatorId", "note": "检验员主数据缺失（库外系统）：LAB-1xx 全量孤儿" },
+      { "column": "import_batches.operatorId", "note": "操作员主数据缺失（库外系统）：OP-xx" },
+      { "column": "referrals.patientId", "note": "引擎口径的反报：真实关系列因孤儿键被拒（matchRate 0.95 < 0.98），按「未满足」计入缺失维度——业务上不是缺失维度，是孤儿污染；标定观察点" },
+      { "column": "referrals.deptId", "note": "同上：真实关系列因孤儿键被拒后反报缺失维度" },
+      { "column": "referrals.duplicateOfNo", "note": "部分引用召回缺口：4/20 行指向 visits.visitNo，但列名无令牌、非 _code 形态，引擎无任何候选路径（连值域兜底都不适用）；业务上应接入 visits，现有引擎完全不可见" }
+    ],
+    "anomalies": [
+      { "item": "audit_events 0 行", "impact": "任何出自它的关系只能 unverified；同一列对 patients 的两个声明键各出一条 unverified" },
+      { "item": "appointment_slots 4 行 / import_batches 3 行", "impact": "指向它们的关系被 minSampleRows=5 拦在 needs_review（visits.slotId、referrals.batchId）" },
+      { "item": "departments 5 行 = minSampleRows 门槛值", "impact": "=5 放行（appointment_slots.deptId accepted）；门槛取 6 即翻 needs_review——数值边界观察点" },
+      { "item": "referrals.patientId / deptId 各 1 个孤儿（P041 / D06）", "impact": "matchRate 恰为 0.950：必选下限 0.98 → 拒绝；0.95 → accepted——判定矩阵边界的标定锚点，且被拒列反报缺失维度" },
+      { "item": "visit_mirrors.visitNo 源侧 5 行 3 值", "impact": "源侧重复不影响指向 visits 的判定（仍 accepted）；重复键语义留给基数/阈值标定" },
+      { "item": "visits.deptId 40% / patients.homeDeptId 15% / lab_results.visitNo 15% / 干净对照 0%", "impact": "稀疏可选策略的空值率阶梯：三档全部落到 needs_review（matchRateNonNull 均 1.000），全部行匹配率随阶梯 0.60/0.85/0.846——区分度数据见 engine-result" },
+      { "item": "prescriptions.courseNo / import_batches.batchId 取值 ⊆ visits.visitId", "impact": "值域兜底对 id 形态列的巧合候选；仅值域证据封顶 needs_review，未污染 accepted（FP=0）" },
+      { "item": "schedule_exceptions 复合键候选探针失败（\"row value misused\"）", "impact": "knownGap：coverageSql 行构造在 SQLite 方言下非法，复合键关系本轮只能 skipped；方言修复的回归探针" },
+      { "item": "drugs.atcCode 是 UNIQUE 列且指向库外 ATC 字典", "impact": "detectMissingDimensions 对声明 UNIQUE 列豁免，本列不报缺失维度——既有引擎口径的如实记录（库外字典类缺口少报一处）" },
+      { "item": "referrals.duplicateOfNo 4/20 指向 visits.visitNo", "impact": "knownGap：真实部分引用无候选路径，只以缺失维度出现（召回缺口，不算误报）" }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+# Boss Agent source snapshot before public packaging and Docker integration.
+source_commit=f25e61a91066535840a82b3803994baae217a627
+exported_at=2026-12-16T10:36:23Z
+export_script_sha256=567877e42058b4406d085030e280e1b6e44102a6c39381100764785b50d5bf6e
+worktree_state=dirty
+worktree_diff_sha256=5befda96a090c8586f0435dc2d5c049d8dc41a6a4c68224320680c768f946022

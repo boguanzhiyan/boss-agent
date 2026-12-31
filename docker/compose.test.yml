@@ -1,0 +1,43 @@
+# Ephemeral integration fixtures, launched only by scripts/test-databases.sh.
+services:
+  mysql:
+    image: mysql:8.4
+    mem_limit: 448m
+    command:
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=32M
+      - --innodb-log-buffer-size=4M
+      - --max-connections=25
+      - --table-open-cache=128
+      - --table-definition-cache=400
+    environment:
+      MYSQL_ROOT_PASSWORD: ${BOSS_AGENT_W3_MYSQL_PASSWORD:?missing test password}
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: boss_agent_inventory
+      MYSQL_USER: boss_agent_readonly
+      MYSQL_PASSWORD: boss-agent-readonly-pass
+    ports: ["127.0.0.1::3306"]
+    tmpfs: [/var/lib/mysql]
+    volumes:
+      - ../tools/mysql-test-instance/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER boss_agent_inventory -e 'SELECT id FROM product LIMIT 1'"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+  postgres:
+    image: postgres:16-alpine
+    mem_limit: 192m
+    command: ["postgres", "-c", "shared_buffers=16MB", "-c", "max_connections=30"]
+    environment:
+      POSTGRES_PASSWORD: ${BOSS_AGENT_TEST_PG_PASSWORD:?missing test password}
+      POSTGRES_DB: boss_agent_erp
+    ports: ["127.0.0.1::5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    volumes:
+      - ./postgres-test.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U postgres -d boss_agent_erp -c 'SELECT id FROM erp.products LIMIT 1'"]
+      interval: 2s
+      timeout: 5s
+      retries: 60

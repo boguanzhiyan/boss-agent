@@ -1,0 +1,75 @@
+# 本地临时产物（不入库）
+# .boss-agent-browser-e2e/  浏览器 E2E 截图
+# tests/scratch/     一次性探针/验证脚本
+# .*.bkp             drawio 编辑期锁文件
+# puppeteer-config.json  本机 Chrome 路径（模板见 puppeteer-config.example.json）
+#
+# 注意：gitignore 不支持行尾注释，注释必须独占一行，否则整行被当作 pattern。
+
+.boss-agent-browser-e2e/
+tests/scratch/
+.*.bkp
+puppeteer-config.json
+
+# 依赖
+node_modules/
+
+# 凭证（任何形态都不入库）
+.env
+.env.*
+.credentials.yaml
+*.key
+*.pem
+
+# 构建输出目录：逐包显式列出，不用 lib/ 通配
+# （scripts/lib/ 是已跟踪源码，通配会误伤）
+apps/*/lib/
+domains/*/lib/
+packages/*/lib/
+plugins/*/lib/
+tools/*/lib/
+coverage/
+
+# 运行时状态
+orb.db/
+profiles/*/sessions/
+profiles/*/storages/
+profiles/*/.anonymous-user-id
+.DS_Store
+*.log
+!docs/reviews/**/*.log
+
+# 会话本地配置与外部仓（不入库）
+.claude/
+upstream/*
+!upstream/.gitkeep
+
+# vitest 本地输出（测试产物不入库）
+.vitest/
+
+# Local runtime, databases and build metadata
+.runtime/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.tsbuildinfo
+.playwright-cli/
+!/.env.example
+
+# Local exports, bootstrap credentials and database sidecars
+*.sqlite3
+*.sqlite3-*
+*.sql.gz
+*.dump
+*.p12
+*.pfx
+initial-password.txt
+development-kms.json
+knowledge-bridge-secret
+tool-bridge-token
+profiles/*/.agents/
+profiles/*/settings.*
+profiles/*/logs/
+
+.pnpm-store/

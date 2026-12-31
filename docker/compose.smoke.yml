@@ -1,0 +1,7 @@
+# Bound the temporary browser test on shared Docker hosts.
+services:
+  app:
+    mem_limit: 640m
+    restart: "no"
+  demo-mysql:
+    restart: "no"

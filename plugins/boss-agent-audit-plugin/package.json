@@ -1,0 +1,28 @@
+{
+  "name": "@boss-agent/boss-agent-audit-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf lib"
+  },
+  "dependencies": {
+    "@boss-agent/audit": "workspace:*",
+    "@boss-agent/contracts": "workspace:*",
+    "@boss-agent/identity": "workspace:*",
+    "@boss-agent/storage": "workspace:*",
+    "@boss-agent/workflow": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-tools": "0.1.7-rc.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:../../upstream/deepseek-harness/vendor/cordis",
+    "@deepseek-ai/dsh-tools": "link:../../upstream/deepseek-harness/packages/core/tools",
+    "@types/node": "^26.0.0",
+    "typescript": "~5.9.0"
+  }
+}

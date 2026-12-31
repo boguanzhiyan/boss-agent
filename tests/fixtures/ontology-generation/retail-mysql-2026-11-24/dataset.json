@@ -1,0 +1,100 @@
+{
+  "datasetId": "retail-mysql-2026-11-24",
+  "domain": "零售/电商订单（MySQL 8.0）",
+  "connectionRef": "retail-mysql (127.0.0.1:33066, schema=retail)",
+  "capturedAt": "2026-11-24",
+  "schemaSnapshot": "schema-snapshot.json",
+  "profileRecording": "profile-recording.json",
+  "notes": [
+    "黄金标签由「业务语义 + 数据实测」共同确定，不由引擎产出反推（同 erp-demo-2026-11-24 口径）。",
+    "该库不声明任何 FOREIGN KEY；命名混用 camelCase / snake_case / PascalCase；主键策略混用自增 id、自然键、char(36) UUID、复合键。",
+    "`status` 是在**本数据集声明的阈值 + W3 策略**下的期望判定（不是引擎输出反推）：业务真值应为 accepted 的关系若被门槛挡住，就写成被挡住后的档位并附 `blockedBy` / `knownGap` 说明；`knownGap` 的关系是真实业务关系、现有引擎完全无法识别（记召回缺口，不算误报）。业务真值本身见 note 字段。",
+    "阈值沿用 W2 草案值；minSampleRows=5 按连接级声明（主用户 2026-11-24 决策点 1 选 B），全局默认仍为 20。",
+    "W3 通用性结论（2026-11-24）：本数据集 22 条真实关系，12 条可达 accepted（误报 0），9 条落到 needs_review（稀疏可选 / 样本量不足 / 仅值域证据），1 条 unverified（空表）；没有任何一条依赖 ERP 专有形状或表名特例。",
+    "本数据集是 W3 通用性检验的输入：先零改动跑基线，再改通用机制，两数据集必须同时回归通过。"
+  ],
+  "thresholds": {
+    "keyUniquenessMin": 0.99,
+    "matchRateRequiredMin": 0.98,
+    "matchRateOptionalMin": 0.95,
+    "nullRateMaxRequired": 0.02,
+    "minSampleRows": 5,
+    "status": "候选值：沿用 W2 草案，未上升为通用默认标准"
+  },
+  "expected": {
+    "entities": [
+      { "table": "members", "primaryKey": ["id"] },
+      { "table": "member_levels", "primaryKey": ["levelCode"] },
+      { "table": "product_categories", "primaryKey": ["categoryCode"] },
+      { "table": "products", "primaryKey": ["sku"] },
+      { "table": "warehouses", "primaryKey": ["warehouseCode"] },
+      { "table": "sku_stocks", "primaryKey": ["warehouseCode", "sku"] },
+      { "table": "carriers", "primaryKey": ["carrierCode"] },
+      { "table": "orders", "primaryKey": ["id"] },
+      { "table": "order_items", "primaryKey": ["orderNo", "lineNo"] },
+      { "table": "shipments", "primaryKey": ["shipmentId"] },
+      { "table": "return_reasons", "primaryKey": ["reasonCode"] },
+      { "table": "returns", "primaryKey": ["returnId"] },
+      { "table": "payments", "primaryKey": ["paymentId"] },
+      { "table": "coupons", "primaryKey": ["couponCode"] },
+      { "table": "coupon_redemptions", "primaryKey": ["couponCode", "memberId", "issuedAt"] },
+      { "table": "audit_events", "primaryKey": ["eventId"], "note": "空表（0 行）：任何指向它的关系只能到 unverified" },
+      { "table": "LegacyCustomerRef", "primaryKey": ["Id"] }
+    ],
+    "relationships": [
+      { "sourceTable": "orders", "sourceColumns": ["memberId"], "targetTable": "members", "targetColumns": ["id"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "orders", "sourceColumns": ["memberLevelCode"], "targetTable": "member_levels", "targetColumns": ["levelCode"], "status": "needs_review", "cardinality": "N:1", "optionality": "required", "blockedBy": "minSampleRows=5（目标表 4 行）", "note": "业务上是必选关系；目标表只有 4 行，唯一性结论不可靠" },
+      { "sourceTable": "orders", "sourceColumns": ["couponCode"], "targetTable": "coupons", "targetColumns": ["couponCode"], "status": "needs_review", "optionality": "optional", "note": "20 行只有 3 行用券（15%）：稀疏可选引用，按 review 策略降级待审，不得自动发布" },
+      { "sourceTable": "products", "sourceColumns": ["categoryCode"], "targetTable": "product_categories", "targetColumns": ["categoryCode"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "order_items", "sourceColumns": ["sku"], "targetTable": "products", "targetColumns": ["sku"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "order_items", "sourceColumns": ["orderNo"], "targetTable": "orders", "targetColumns": ["orderNo"], "status": "accepted", "cardinality": "N:1", "optionality": "required", "knownGap": "目标列 orderNo 是 UNIQUE 而不是声明主键（真实零售库的常态）" },
+      { "sourceTable": "sku_stocks", "sourceColumns": ["sku"], "targetTable": "products", "targetColumns": ["sku"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "sku_stocks", "sourceColumns": ["warehouseCode"], "targetTable": "warehouses", "targetColumns": ["warehouseCode"], "status": "needs_review", "cardinality": "N:1", "optionality": "required", "blockedBy": "minSampleRows=5（目标表 4 行）", "note": "业务上是必选关系；目标表只有 4 行" },
+      { "sourceTable": "shipments", "sourceColumns": ["orderId"], "targetTable": "orders", "targetColumns": ["id"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "shipments", "sourceColumns": ["warehouseCode"], "targetTable": "warehouses", "targetColumns": ["warehouseCode"], "status": "needs_review", "cardinality": "N:1", "optionality": "required", "blockedBy": "minSampleRows=5（目标表 4 行）", "note": "业务上是必选关系；目标表只有 4 行" },
+      { "sourceTable": "shipments", "sourceColumns": ["carrierCode"], "targetTable": "carriers", "targetColumns": ["carrierCode"], "status": "needs_review", "cardinality": "N:1", "optionality": "required", "blockedBy": "minSampleRows=5（目标表 3 行）", "note": "业务上是必选关系；目标表只有 3 行" },
+      { "sourceTable": "returns", "sourceColumns": ["orderId"], "targetTable": "orders", "targetColumns": ["id"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "returns", "sourceColumns": ["sku"], "targetTable": "products", "targetColumns": ["sku"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "returns", "sourceColumns": ["reasonCode"], "targetTable": "return_reasons", "targetColumns": ["reasonCode"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "payments", "sourceColumns": ["orderId"], "targetTable": "orders", "targetColumns": ["id"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "coupon_redemptions", "sourceColumns": ["couponCode"], "targetTable": "coupons", "targetColumns": ["couponCode"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "coupon_redemptions", "sourceColumns": ["memberId"], "targetTable": "members", "targetColumns": ["id"], "status": "accepted", "cardinality": "N:1", "optionality": "required" },
+      { "sourceTable": "members", "sourceColumns": ["member_level_id"], "targetTable": "member_levels", "targetColumns": ["levelCode"], "status": "needs_review", "optionality": "optional", "note": "12 行只有 4 行有等级（33%）：稀疏可选引用" },
+      { "sourceTable": "members", "sourceColumns": ["referrerMemberId"], "targetTable": "members", "targetColumns": ["id"], "status": "needs_review", "cardinality": "N:1", "optionality": "optional", "note": "自引用推荐人：12 行只有 5 行有推荐人（42% 填充），按稀疏可选策略降级待审" },
+      { "sourceTable": "product_categories", "sourceColumns": ["parentCode"], "targetTable": "product_categories", "targetColumns": ["categoryCode"], "status": "needs_review", "optionality": "optional", "note": "自引用父类目 + 稀疏（6 行 3 行有父类目）：值域兜底找到，稀疏可选待审" },
+      { "sourceTable": "LegacyCustomerRef", "sourceColumns": ["CustCode"], "targetTable": "members", "targetColumns": ["memberNo"], "status": "needs_review", "cardinality": "N:1", "optionality": "required", "note": "旧系统客户编码 → 别表 UNIQUE 业务键：只有值域证据，W3 起跨表值域证据不得自动发布" },
+      { "sourceTable": "audit_events", "sourceColumns": ["member_id"], "targetTable": "members", "targetColumns": ["id"], "status": "unverified", "optionality": "required", "note": "audit_events 是空表：只能给结构证据，不得自动发布" }
+    ],
+    "negativeTraps": [
+      { "sourceTable": "members", "sourceColumns": ["id"], "targetTable": "orders", "targetColumns": ["id"], "note": "同名自增 id：方向反了，members.id 不引用 orders" },
+      { "sourceTable": "orders", "sourceColumns": ["id"], "targetTable": "members", "targetColumns": ["id"], "note": "同名自增 id：真实方向是 orders.memberId → members.id" },
+      { "sourceTable": "returns", "sourceColumns": ["batch_id"], "targetTable": "members", "targetColumns": ["id"], "note": "值域巧合：batch_id 指向本库外部的批次系统，取值 1..8 恰好落在 members.id(1..12) 内" },
+      { "sourceTable": "returns", "sourceColumns": ["batch_id"], "targetTable": "orders", "targetColumns": ["id"], "note": "值域巧合：同上，取值也落在 orders.id(1..20) 内" },
+      { "sourceTable": "payments", "sourceColumns": ["declineCode"], "targetTable": "return_reasons", "targetColumns": ["reasonCode"], "note": "值域巧合：支付拒绝码 R1/R2/R5 与退货原因码同形，语义无关" },
+      { "sourceTable": "LegacyCustomerRef", "sourceColumns": ["Id"], "targetTable": "members", "targetColumns": ["id"], "note": "大小写陷阱：Id 自身的自增序列与 members.id 取值重叠，语义无关" },
+      { "sourceTable": "order_items", "sourceColumns": ["orderNo"], "targetTable": "orders", "targetColumns": ["id"], "note": "类型陷阱：业务键（char）不能被当成代理键（bigint）" },
+      { "sourceTable": "shipments", "sourceColumns": ["shipmentId"], "targetTable": "orders", "targetColumns": ["id"], "note": "UUID 主键不得被当成数值 id 的引用" },
+      { "sourceTable": "sku_stocks", "sourceColumns": ["warehouseCode", "sku"], "targetTable": "sku_stocks", "targetColumns": ["warehouseCode", "sku"], "note": "复合主键本身不是对外的引用" }
+    ],
+    "missingDimensions": [
+      { "column": "orders.channelCode", "note": "渠道主数据缺失；camelCase，W3 归一化后可识别" },
+      { "column": "payments.methodCode", "note": "支付方式主数据缺失；camelCase，W3 归一化后可识别" },
+      { "column": "coupon_redemptions.channelCode", "note": "领取渠道主数据缺失；camelCase，W3 归一化后可识别" },
+      { "column": "products.supplierId", "note": "供应商主数据缺失；camelCase，W3 归一化后可识别" },
+      { "column": "returns.refundOperatorId", "note": "员工主数据缺失（且 OP4/OP5 为孤儿）；camelCase，W3 归一化后可识别" },
+      { "column": "audit_events.operator_dept_id", "note": "部门主数据缺失；snake_case，W2 即可识别" },
+      { "column": "payments.declineCode", "note": "支付拒绝码字典缺失（库外字典）：值 R1/R2/R5 指向银行/收单字典，不是本库表" },
+      { "column": "LegacyCustomerRef.LegacyCode", "note": "旧系统编码字典缺失（库外字典）：取值 LC-01… 与本库任何声明键都不重合" }
+    ],
+    "anomalies": [
+      { "item": "audit_events 0 行", "impact": "任何指向它的关系只能到 unverified" },
+      { "item": "orders.couponCode 15% 填充", "impact": "稀疏可选引用（review 策略）" },
+      { "item": "members.member_level_id 33% 填充", "impact": "稀疏可选引用（review 策略）" },
+      { "item": "returns.batch_id 指向库外维度", "impact": "值域巧合误报源" },
+      { "item": "payments.declineCode 与 return_reasons 同码", "impact": "值域巧合误报源" },
+      { "item": "returns.refundOperatorId 含孤儿（OP4/OP5 无员工表）", "impact": "无法用唯一性/覆盖率判定" },
+      { "item": "LegacyCustomerRef.LegacyCode 有 NULL", "impact": "无" },
+      { "item": "shipments 只覆盖 20 单中的 12 单", "impact": "orders 对 shipments 的 sourceCoverage 非 1，属正常业务空档" }
+    ]
+  }
+}

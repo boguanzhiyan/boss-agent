@@ -1,0 +1,37 @@
+{
+  "name": "@boss-agent/owner-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf lib"
+  },
+  "dependencies": {
+    "@boss-agent/audit": "workspace:*",
+    "@boss-agent/connector-core": "workspace:*",
+    "@boss-agent/connector-http": "workspace:*",
+    "@boss-agent/connector-mysql": "workspace:*",
+    "@boss-agent/connector-postgres": "workspace:*",
+    "@boss-agent/connector-sqlite": "workspace:*",
+    "@boss-agent/contracts": "workspace:*",
+    "@boss-agent/credential-vault": "workspace:*",
+    "@boss-agent/ontology": "workspace:*",
+    "@boss-agent/skills": "workspace:*",
+    "@boss-agent/storage": "workspace:*",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/ws": "8.18.1",
+    "typescript": "~5.9.0"
+  }
+}

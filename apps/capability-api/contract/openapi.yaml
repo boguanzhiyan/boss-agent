@@ -1,0 +1,313 @@
+openapi: 3.1.0
+info:
+  title: Boss Agent Capability API
+  version: "1.0.0"
+  description: >
+    Boss Agent AI 能力底座对外业务能力入口（强制点①）。调用方为企业员工工作台后端等
+    受信服务端，不面向浏览器直接开放。底座验证 Bearer 票据、执行与 Agent 工具路径
+    相同的治理判定（GovernanceService.authorize）、记录持久化审计后，再调用企业系统。
+
+
+    认证与授权边界：底座不签发登录令牌；访问令牌由调用方（工作台后端）在员工完成
+    企业 SSO 登录后签发。验签通过只证明票据来源可信，具体授权由底座独立判定。
+
+
+    追踪：每个响应返回 X-Request-Id（回显入站 X-Request-Id 或底座生成）与
+    X-BossAgent-Call-Id（底座审计 callId）；错误体与成功体 meta 均含 requestId。
+
+    本文件详述供应链查询接口。完整公开路由见 docs/api/capability-api.openapi.yaml。
+servers:
+  - url: http://127.0.0.1:8788
+    description: 开发/骨架验收（生产为 HTTPS，由部署侧终结）
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: supply-chain
+    description: 供应链只读能力
+  - name: ops
+    description: 运维探针
+
+paths:
+  /__health:
+    get:
+      tags: [ops]
+      summary: 健康探针
+      security: []
+      responses:
+        "200":
+          description: 进程存活（不含业务信息）
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, enum: [up] }
+
+  /v1/supply-chain/plants/{plant}/materials/{materialCode}/stock:
+    get:
+      tags: [supply-chain]
+      summary: 查询工厂物料库存
+      operationId: queryStock
+      parameters:
+        - name: plant
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{1,16}$" }
+        - name: materialCode
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{1,32}$" }
+        - $ref: "#/components/parameters/X-Request-Id"
+      responses:
+        "200":
+          $ref: "#/components/responses/StockResponse"
+        "400": { $ref: "#/components/responses/InvalidArguments" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "502": { $ref: "#/components/responses/UpstreamUnavailable" }
+        "503": { $ref: "#/components/responses/GovernanceOrAuditUnavailable" }
+        "504": { $ref: "#/components/responses/UpstreamTimeout" }
+        "500": { $ref: "#/components/responses/InternalError" }
+
+  /v1/supply-chain/purchase-orders/{orderNo}:
+    get:
+      tags: [supply-chain]
+      summary: 查询采购单状态
+      operationId: queryPurchaseOrder
+      parameters:
+        - name: orderNo
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{1,32}$" }
+        - $ref: "#/components/parameters/X-Request-Id"
+      responses:
+        "200":
+          $ref: "#/components/responses/PurchaseOrderResponse"
+        "400": { $ref: "#/components/responses/InvalidArguments" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "502": { $ref: "#/components/responses/UpstreamUnavailable" }
+        "503": { $ref: "#/components/responses/GovernanceOrAuditUnavailable" }
+        "504": { $ref: "#/components/responses/UpstreamTimeout" }
+        "500": { $ref: "#/components/responses/InternalError" }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        工作台后端在员工完成企业 SSO 登录后签发的 Workbench JWT（HS256/RS256/EdDSA，
+        JWT header 必须携带 kid，底座按 kid 选择验票密钥；alg 必须与 kid 配置严格一致，
+        拒绝 alg=none 与算法混淆）。
+
+
+        底座不提供登录/签票端点，也不刷新令牌；令牌获取与员工认证由调用方负责。
+
+
+        Payload claims：iss/aud/exp/sub/tenant/clientId 必填；scopes/permissions 为
+        字符串数组（缺省视为空数组，空数据范围会被治理拒绝）；roles/subjectType 可选。
+        详见 JwtClaims 结构与对接指南。验签通过只证明票据来源可信，不代表其中权限当前
+        仍有效（当前版本无实时撤权，详见对接指南"当前局限"）。
+  parameters:
+    X-Request-Id:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: 调用方端到端追踪 ID；字符集 [A-Za-z0-9:_-]，长度 1-128；非法或缺省时底座生成 UUID。
+      schema: { type: string, pattern: "^[A-Za-z0-9:_-]{1,128}$" }
+  headers:
+    X-Request-Id:
+      description: 回显入站追踪 ID 或底座生成值。
+      schema: { type: string }
+    X-BossAgent-Call-Id:
+      description: 底座审计调用 ID，与 boss_agent_audit_events.call_id 对应；一次请求当前产生一个调用。
+      schema: { type: string }
+    WWW-Authenticate:
+      description: 401 时给出 Bearer error="<code>"，code 见错误码枚举。
+      schema: { type: string }
+  responses:
+    StockResponse:
+      description: 库存查询成功
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/X-Request-Id" }
+        X-BossAgent-Call-Id: { $ref: "#/components/headers/X-BossAgent-Call-Id" }
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data, meta]
+            properties:
+              data: { $ref: "#/components/schemas/StockLevel" }
+              meta: { $ref: "#/components/schemas/Meta" }
+    PurchaseOrderResponse:
+      description: 采购单查询成功
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/X-Request-Id" }
+        X-BossAgent-Call-Id: { $ref: "#/components/headers/X-BossAgent-Call-Id" }
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data, meta]
+            properties:
+              data: { $ref: "#/components/schemas/PurchaseOrder" }
+              meta: { $ref: "#/components/schemas/Meta" }
+    InvalidArguments:
+      description: 路径参数格式非法
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthorized:
+      description: >
+        未认证。WWW-Authenticate 给出 error code：missing-credentials、
+        unsupported-scheme、malformed-credentials、bad-signature、token-expired、
+        invalid-issuer、invalid-audience、invalid-claims。
+      headers:
+        WWW-Authenticate: { $ref: "#/components/headers/WWW-Authenticate" }
+        X-Request-Id: { $ref: "#/components/headers/X-Request-Id" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: 已认证但治理拒绝（unauthorized-tool / out-of-scope / untrusted-source / unauthorized-context）。
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/X-Request-Id" }
+        X-BossAgent-Call-Id: { $ref: "#/components/headers/X-BossAgent-Call-Id" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: 资源不存在（跨租户访问与真不存在同形，不泄露存在性）。
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/X-Request-Id" }
+        X-BossAgent-Call-Id: { $ref: "#/components/headers/X-BossAgent-Call-Id" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    UpstreamUnavailable:
+      description: 上游企业系统不可用（5xx/网络/坏响应）；错误体不含上游 URL 或凭证。
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    UpstreamTimeout:
+      description: 上游超时或超过总截止。
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    GovernanceOrAuditUnavailable:
+      description: 治理或审计依赖故障，fail-closed 拒绝执行（不降级放行）。
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    InternalError:
+      description: 未预期内部错误；详情仅进服务日志，不通过响应体返回。
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    StockLevel:
+      type: object
+      required: [plant, materialCode, quantity, unit, tenant]
+      properties:
+        plant: { type: string }
+        materialCode: { type: string }
+        quantity: { type: number }
+        unit: { type: string }
+        tenant: { type: string }
+    PurchaseOrder:
+      type: object
+      required: [orderNo, status, updatedAt, tenant]
+      properties:
+        orderNo: { type: string }
+        status: { type: string }
+        updatedAt: { type: string, format: date-time }
+        tenant: { type: string }
+    Meta:
+      type: object
+      required: [requestId, callId]
+      properties:
+        requestId: { type: string }
+        callId: { type: string }
+        connector:
+          type: object
+          description: 底座侧测量的连接器排障字段白名单（非上游原文）。
+          properties:
+            connector: { type: string }
+            outcome: { type: string, enum: [success, http_error, bad_response, timeout, network_error, cancelled, deadline_exceeded, configuration_error] }
+            httpStatus: { type: [integer, "null"] }
+            attempts: { type: integer }
+            retried: { type: boolean }
+            durationMs: { type: integer }
+            attemptsLog: { type: array, items: { type: object } }
+    JwtClaims:
+      type: object
+      description: >
+        Workbench JWT payload 结构（调用方签发，底座验签后映射为 CallerContext）。
+        URL/query/body 不接受任何 tenant/scopes/permissions 自报字段。
+      required: [iss, aud, exp, sub, tenant, clientId]
+      properties:
+        iss: { type: string, description: 发行者，必须与底座配置严格相等。 }
+        aud:
+          oneOf: [{ type: string }, { type: array, items: { type: string } }]
+          description: 受众，必须包含底座 audience 配置。
+        exp: { type: integer, description: 过期时间（Unix 秒）；建议 300。 }
+        iat: { type: integer }
+        sub: { type: string, description: 员工稳定标识（调用方用户 ID）。 }
+        tenant: { type: string, description: 租户标识；决定数据隔离边界。 }
+        clientId: { type: string, description: 签发客户端标识（如工作台后端实例）。 }
+        subjectType: { type: string, enum: [user, service], default: user }
+        roles:
+          type: array
+          items: { type: string }
+          description: 客户角色名，仅供审计展示；底座不按角色名授权。
+        scopes:
+          type: array
+          items: { type: string }
+          description: 数据范围（库存域为工厂码，如 F01）；缺省为空数组（无任何范围）。
+        permissions:
+          type: array
+          items: { type: string, enum: [stock:read, purchase:read, region:read] }
+          description: 底座标准动作标识；由部署期角色映射生成，未知值不产生授权。
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code:
+              type: string
+              description: 机器可读错误码（与 HTTP 状态映射见各响应描述）。
+              enum:
+                - invalid-arguments
+                - missing-credentials
+                - unsupported-scheme
+                - malformed-credentials
+                - bad-signature
+                - token-expired
+                - invalid-issuer
+                - invalid-audience
+                - invalid-claims
+                - missing-identity
+                - unauthorized-tool
+                - out-of-scope
+                - untrusted-source
+                - unauthorized-context
+                - not_found
+                - upstream-unavailable
+                - upstream-timeout
+                - governance-unavailable
+                - audit-unavailable
+                - internal-error
+            message: { type: string }
+            requestId: { type: string }

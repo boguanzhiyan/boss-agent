@@ -1,0 +1,961 @@
+{
+  "note": "W3 修复后（通用机制，无表名特例；跨表值域探针按数据覆盖剪枝）在 retail-mysql-2026-11-24 上的实测输出；零改动基线数字见 w3-generality-baseline-2026-11-24.md §1–§8",
+  "thresholds": {
+    "keyUniquenessMin": 0.99,
+    "matchRateRequiredMin": 0.98,
+    "matchRateOptionalMin": 0.95,
+    "nullRateMaxRequired": 0.02,
+    "minSampleRows": 5
+  },
+  "accepted": [
+    {
+      "source": "coupon_redemptions",
+      "sourceColumns": [
+        "couponCode"
+      ],
+      "target": "coupons",
+      "targetColumns": [
+        "couponCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 6,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "coupon_redemptions",
+      "sourceColumns": [
+        "memberId"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.75,
+        "distinctSourceKeys": 9,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "order_items",
+      "sourceColumns": [
+        "orderNo"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "orderNo"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 29,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 20,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 29
+      }
+    },
+    {
+      "source": "order_items",
+      "sourceColumns": [
+        "sku"
+      ],
+      "target": "products",
+      "targetColumns": [
+        "sku"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 29,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 29
+      }
+    },
+    {
+      "source": "orders",
+      "sourceColumns": [
+        "memberId"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "payments",
+      "sourceColumns": [
+        "orderId"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 18,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.75,
+        "distinctSourceKeys": 15,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 18
+      }
+    },
+    {
+      "source": "products",
+      "sourceColumns": [
+        "categoryCode"
+      ],
+      "target": "product_categories",
+      "targetColumns": [
+        "categoryCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 6,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "returns",
+      "sourceColumns": [
+        "orderId"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.4,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "returns",
+      "sourceColumns": [
+        "sku"
+      ],
+      "target": "products",
+      "targetColumns": [
+        "sku"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "returns",
+      "sourceColumns": [
+        "reasonCode"
+      ],
+      "target": "return_reasons",
+      "targetColumns": [
+        "reasonCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 6,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "shipments",
+      "sourceColumns": [
+        "orderId"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "sku_stocks",
+      "sourceColumns": [
+        "sku"
+      ],
+      "target": "products",
+      "targetColumns": [
+        "sku"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 30,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 30
+      }
+    }
+  ],
+  "needsReview": [
+    {
+      "source": "LegacyCustomerRef",
+      "sourceColumns": [
+        "Id"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "same_key_name",
+      "reason": "同名自增键互指（LegacyCustomerRef.Id ↔ members.id）：数据面必然对得上，但方向不可由数据确定，需人工裁决（主用户 2026-11-24 裁决 4）",
+      "metrics": {
+        "sourceRows": 6,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.5,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 6
+      }
+    },
+    {
+      "source": "LegacyCustomerRef",
+      "sourceColumns": [
+        "Id"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "same_key_name",
+      "reason": "同名自增键互指（LegacyCustomerRef.Id ↔ orders.id）：数据面必然对得上，但方向不可由数据确定，需人工裁决（主用户 2026-11-24 裁决 4）",
+      "metrics": {
+        "sourceRows": 6,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.3,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 6
+      }
+    },
+    {
+      "source": "members",
+      "sourceColumns": [
+        "id"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "same_key_name",
+      "reason": "同名自增键互指（members.id ↔ orders.id）：数据面必然对得上，但方向不可由数据确定，需人工裁决（主用户 2026-11-24 裁决 4）",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "members",
+      "sourceColumns": [
+        "member_level_id"
+      ],
+      "target": "member_levels",
+      "targetColumns": [
+        "levelCode"
+      ],
+      "rule": "name_token",
+      "reason": "可选引用待确认：空值率 0.667（源 12 行中 8 行为空），非空子集匹配率 1.000，但全部行匹配率 0.333 < 0.95；需确认该列是否本就可选",
+      "optional": true,
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 4,
+        "nullRate": 0.6666666666666666,
+        "keyUniqueness": 1,
+        "matchRate": 0.33333333333333337,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 4,
+        "nonEmptyRows": 4
+      }
+    },
+    {
+      "source": "orders",
+      "sourceColumns": [
+        "memberLevelCode"
+      ],
+      "target": "member_levels",
+      "targetColumns": [
+        "levelCode"
+      ],
+      "rule": "name_token",
+      "reason": "样本量不足（目标 4 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 4,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 4,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "orders",
+      "sourceColumns": [
+        "couponCode"
+      ],
+      "target": "coupons",
+      "targetColumns": [
+        "couponCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "可选引用待确认：空值率 0.850（源 20 行中 17 行为空），非空子集匹配率 1.000，但全部行匹配率 0.150 < 0.95；需确认该列是否本就可选",
+      "optional": true,
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 6,
+        "nullRate": 0.85,
+        "keyUniqueness": 1,
+        "matchRate": 0.15000000000000002,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.5,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "shipments",
+      "sourceColumns": [
+        "warehouseCode"
+      ],
+      "target": "warehouses",
+      "targetColumns": [
+        "warehouseCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "样本量不足（目标 4 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 4,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 4,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "shipments",
+      "sourceColumns": [
+        "carrierCode"
+      ],
+      "target": "carriers",
+      "targetColumns": [
+        "carrierCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "样本量不足（目标 3 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 3,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 3,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "sku_stocks",
+      "sourceColumns": [
+        "warehouseCode"
+      ],
+      "target": "warehouses",
+      "targetColumns": [
+        "warehouseCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "样本量不足（目标 4 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 30,
+        "targetRows": 4,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 4,
+        "nonEmptyRows": 30
+      }
+    },
+    {
+      "source": "LegacyCustomerRef",
+      "sourceColumns": [
+        "CustCode"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "memberNo"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 members.memberNo），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 6,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.5,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 6
+      }
+    },
+    {
+      "source": "members",
+      "sourceColumns": [
+        "referrerMemberId"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "可选引用待确认：空值率 0.583（源 12 行中 7 行为空），非空子集匹配率 1.000，但全部行匹配率 0.417 < 0.95；需确认该列是否本就可选",
+      "optional": true,
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 12,
+        "nullRate": 0.5833333333333334,
+        "keyUniqueness": 1,
+        "matchRate": 0.41666666666666663,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.25,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "members",
+      "sourceColumns": [
+        "referrerMemberId"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "可选引用待确认：空值率 0.583（源 12 行中 7 行为空），非空子集匹配率 1.000，但全部行匹配率 0.417 < 0.95；需确认该列是否本就可选",
+      "optional": true,
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 20,
+        "nullRate": 0.5833333333333334,
+        "keyUniqueness": 1,
+        "matchRate": 0.41666666666666663,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.15,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "order_items",
+      "sourceColumns": [
+        "lineNo"
+      ],
+      "target": "LegacyCustomerRef",
+      "targetColumns": [
+        "Id"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 LegacyCustomerRef.Id），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 29,
+        "targetRows": 6,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.3333333333333333,
+        "distinctSourceKeys": 2,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 29
+      }
+    },
+    {
+      "source": "order_items",
+      "sourceColumns": [
+        "lineNo"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 members.id），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 29,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.16666666666666666,
+        "distinctSourceKeys": 2,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 29
+      }
+    },
+    {
+      "source": "order_items",
+      "sourceColumns": [
+        "lineNo"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 orders.id），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 29,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.1,
+        "distinctSourceKeys": 2,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 29
+      }
+    },
+    {
+      "source": "product_categories",
+      "sourceColumns": [
+        "parentCode"
+      ],
+      "target": "product_categories",
+      "targetColumns": [
+        "categoryCode"
+      ],
+      "rule": "value_domain",
+      "reason": "可选引用待确认：空值率 0.500（源 6 行中 3 行为空），非空子集匹配率 1.000，但全部行匹配率 0.500 < 0.95；需确认该列是否本就可选",
+      "optional": true,
+      "metrics": {
+        "sourceRows": 6,
+        "targetRows": 6,
+        "nullRate": 0.5,
+        "keyUniqueness": 1,
+        "matchRate": 0.5,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.3333333333333333,
+        "distinctSourceKeys": 2,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "returns",
+      "sourceColumns": [
+        "batch_id"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 members.id），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6666666666666666,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "returns",
+      "sourceColumns": [
+        "batch_id"
+      ],
+      "target": "orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 orders.id），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 20,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.4,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 20,
+        "nonEmptyRows": 8
+      }
+    }
+  ],
+  "unverified": [
+    {
+      "source": "audit_events",
+      "sourceColumns": [
+        "member_id"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "空表（源 0 行 / 目标 12 行），只有结构证据，需人工确认",
+      "metrics": {
+        "sourceRows": 0,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 0,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 0,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source": "members",
+      "sourceColumns": [
+        "id"
+      ],
+      "target": "LegacyCustomerRef",
+      "targetColumns": [
+        "Id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.500 < 0.95，数据面对不上（源 12 行 / 孤儿 6 行），已拒绝",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 6,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.5,
+        "matchRateNonNull": 0.5,
+        "orphanCount": 6,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "orders",
+      "sourceColumns": [
+        "id"
+      ],
+      "target": "LegacyCustomerRef",
+      "targetColumns": [
+        "Id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.300 < 0.95，数据面对不上（源 20 行 / 孤儿 14 行），已拒绝",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 6,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.30000000000000004,
+        "matchRateNonNull": 0.30000000000000004,
+        "orphanCount": 14,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 20,
+        "distinctTargetKeys": 6,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "orders",
+      "sourceColumns": [
+        "id"
+      ],
+      "target": "members",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.600 < 0.95，数据面对不上（源 20 行 / 孤儿 8 行），已拒绝",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.6,
+        "matchRateNonNull": 0.6,
+        "orphanCount": 8,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 20,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 20
+      }
+    }
+  ],
+  "missingDimensions": [
+    {
+      "column": "LegacyCustomerRef.LegacyCode",
+      "table": "LegacyCustomerRef",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "audit_events.operator_dept_id",
+      "table": "audit_events",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "coupon_redemptions.channelCode",
+      "table": "coupon_redemptions",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "orders.channelCode",
+      "table": "orders",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "payments.methodCode",
+      "table": "payments",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "payments.declineCode",
+      "table": "payments",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "products.supplierId",
+      "table": "products",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "returns.refundOperatorId",
+      "table": "returns",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    }
+  ],
+  "skipped": [
+    {
+      "candidateId": "rel_audit_events__member_id__members__memberNo",
+      "reason": "列类型不兼容：member_id"
+    },
+    {
+      "candidateId": "rel_coupon_redemptions__memberId__members__memberNo",
+      "reason": "列类型不兼容：memberId"
+    },
+    {
+      "candidateId": "rel_members__memberNo__members__id",
+      "reason": "列类型不兼容：memberNo"
+    },
+    {
+      "candidateId": "rel_order_items__orderNo__orders__id",
+      "reason": "列类型不兼容：orderNo"
+    },
+    {
+      "candidateId": "rel_orders__orderNo__orders__id",
+      "reason": "列类型不兼容：orderNo"
+    },
+    {
+      "candidateId": "rel_orders__memberId__members__memberNo",
+      "reason": "列类型不兼容：memberId"
+    },
+    {
+      "candidateId": "rel_payments__orderId__orders__orderNo",
+      "reason": "列类型不兼容：orderId"
+    },
+    {
+      "candidateId": "rel_returns__orderId__orders__orderNo",
+      "reason": "列类型不兼容：orderId"
+    },
+    {
+      "candidateId": "rel_shipments__orderId__orders__orderNo",
+      "reason": "列类型不兼容：orderId"
+    }
+  ]
+}

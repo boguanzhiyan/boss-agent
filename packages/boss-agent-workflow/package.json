@@ -1,0 +1,26 @@
+{
+  "name": "@boss-agent/workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf lib"
+  },
+  "dependencies": {
+    "@boss-agent/audit": "workspace:*",
+    "@boss-agent/contracts": "workspace:*",
+    "@boss-agent/storage": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}

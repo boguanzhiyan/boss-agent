@@ -1,0 +1,10 @@
+packages:
+  - 'packages/*'
+  - 'plugins/*'
+  - 'domains/*'
+  - 'tools/*'
+  - 'apps/*'
+
+# Keep Vitest's transitive development server on the patched 8.3 line.
+overrides:
+  'vite@>=8.3.0 <8.3.7': '8.3.7'

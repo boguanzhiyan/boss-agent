@@ -1,0 +1,31 @@
+# 负向验收 Profile：与 wf-agent 同构，但 developmentCaller 与注入票据同时
+# 缺少 workflow:start/workflow:read——本地 pre-execute 即拒绝，workflow 服务零请求。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+      config:
+        developmentCaller:
+          subject: wf-restricted-user
+          tenant: t-huabei
+          dataScopes:
+            - HB03
+          permissions:
+            - stock:read
+            - purchase:read
+          source: development-config
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js
+    - id: boss-agent-supply-chain-tools
+      name: ../../../../plugins/boss-agent-supply-chain-tools/lib/index.js
+      config:
+        baseUrl: http://127.0.0.1:8819
+        allowDevCredentials: true
+        timeoutMs: 5000
+        maxRetries: 2
+        totalDeadlineMs: 12000
+    - id: boss-agent-workflow-tools
+      name: ../../../../plugins/boss-agent-workflow-tools/lib/index.js
+      config:
+        baseUrl: http://127.0.0.1:8820

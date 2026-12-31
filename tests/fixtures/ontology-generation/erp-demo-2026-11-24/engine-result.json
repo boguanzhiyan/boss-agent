@@ -1,0 +1,1047 @@
+{
+  "thresholds": {
+    "keyUniquenessMin": 0.99,
+    "matchRateRequiredMin": 0.98,
+    "matchRateOptionalMin": 0.95,
+    "nullRateMaxRequired": 0.02,
+    "minSampleRows": 5
+  },
+  "accepted": [
+    {
+      "source": "bom_items",
+      "sourceColumns": [
+        "product_id"
+      ],
+      "target": "bom_headers",
+      "targetColumns": [
+        "product_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 5,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "bom_items",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "material_availability",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 2,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.2,
+        "distinctSourceKeys": 2,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 2
+      }
+    },
+    {
+      "source": "material_batches",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "mps_plans",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "target": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 5,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.8,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "mps_plans",
+      "sourceColumns": [
+        "product_id"
+      ],
+      "target": "bom_headers",
+      "targetColumns": [
+        "product_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 5,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.8,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "mrp_requirements",
+      "sourceColumns": [
+        "order_id"
+      ],
+      "target": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 9,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 5,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 9
+      }
+    },
+    {
+      "source": "mrp_requirements",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 9,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.9,
+        "distinctSourceKeys": 9,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 9
+      }
+    },
+    {
+      "source": "pre_locks",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "target": "material_batches",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "rule": "composite_pk",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6666666666666666,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "pre_locks",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "target": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.8,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "pre_locks",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.8,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "production_orders",
+      "sourceColumns": [
+        "product_id"
+      ],
+      "target": "bom_headers",
+      "targetColumns": [
+        "product_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 5,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 5,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "purchase_inbound",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 6,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 6
+      }
+    },
+    {
+      "source": "quality_inspections",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "target": "material_batches",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "rule": "composite_pk",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.25,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "quality_inspections",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.3,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "scenario_facts",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "target": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "name_token",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 1,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.2,
+        "distinctSourceKeys": 1,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 1
+      }
+    },
+    {
+      "source": "stock_occupations",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "target": "material_batches",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "rule": "composite_pk",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.25,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "stock_occupations",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.3,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 3
+      }
+    }
+  ],
+  "needsReview": [
+    {
+      "source": "material_batches",
+      "sourceColumns": [
+        "inspection_id"
+      ],
+      "target": "quality_inspections",
+      "targetColumns": [
+        "inspection_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "可选引用待确认：空值率 0.750（源 12 行中 9 行为空），非空子集匹配率 1.000，但全部行匹配率 0.250 < 0.95；需确认该列是否本就可选",
+      "optional": true,
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 3,
+        "nullRate": 0.75,
+        "keyUniqueness": 1,
+        "matchRate": 0.25,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 3,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "plan_entries",
+      "sourceColumns": [
+        "parent_order_id"
+      ],
+      "target": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "rule": "value_domain",
+      "reason": "仅值域证据（非空去重值全部出现在 production_orders.id），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.2,
+        "distinctSourceKeys": 1,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "plan_entries",
+      "sourceColumns": [
+        "parent_order_id"
+      ],
+      "target": "scenario_facts",
+      "targetColumns": [
+        "production_order_id"
+      ],
+      "rule": "value_domain",
+      "reason": "样本量不足（目标 1 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 1,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 1,
+        "distinctTargetKeys": 1,
+        "nonEmptyRows": 3
+      }
+    }
+  ],
+  "unverified": [
+    {
+      "source": "reservations",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "空表（源 0 行 / 目标 2 行），只有结构证据，需人工确认",
+      "metrics": {
+        "sourceRows": 0,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 0,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 0,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 0
+      }
+    },
+    {
+      "source": "reservations",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "空表（源 0 行 / 目标 10 行），只有结构证据，需人工确认",
+      "metrics": {
+        "sourceRows": 0,
+        "targetRows": 10,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 0,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 0,
+        "distinctTargetKeys": 10,
+        "nonEmptyRows": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source": "bom_items",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.200 < 0.95，数据面对不上（源 10 行 / 孤儿 8 行），已拒绝",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.19999999999999996,
+        "matchRateNonNull": 0.19999999999999996,
+        "orphanCount": 8,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "material_batches",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "target": "stock_occupations",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "rule": "composite_pk",
+      "reason": "匹配率 0.250 < 0.95，数据面对不上（源 12 行 / 孤儿 9 行），已拒绝",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 3,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.25,
+        "matchRateNonNull": 0.25,
+        "orphanCount": 9,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 3,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "material_batches",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.167 < 0.95，数据面对不上（源 12 行 / 孤儿 10 行），已拒绝",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.16666666666666663,
+        "matchRateNonNull": 0.16666666666666663,
+        "orphanCount": 10,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "materials_stock",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.200 < 0.95，数据面对不上（源 10 行 / 孤儿 8 行），已拒绝",
+      "metrics": {
+        "sourceRows": 10,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.19999999999999996,
+        "matchRateNonNull": 0.19999999999999996,
+        "orphanCount": 8,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 10,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 10
+      }
+    },
+    {
+      "source": "mps_plans",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "target": "scenario_facts",
+      "targetColumns": [
+        "production_order_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 5 行 / 孤儿 5 行），已拒绝",
+      "metrics": {
+        "sourceRows": 5,
+        "targetRows": 1,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 5,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 1,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "mrp_requirements",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.111 < 0.95，数据面对不上（源 9 行 / 孤儿 8 行），已拒绝",
+      "metrics": {
+        "sourceRows": 9,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.11111111111111116,
+        "matchRateNonNull": 0.11111111111111116,
+        "orphanCount": 8,
+        "sourceCoverage": 0.5,
+        "distinctSourceKeys": 9,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 9
+      }
+    },
+    {
+      "source": "plan_entries",
+      "sourceColumns": [
+        "product_id"
+      ],
+      "target": "bom_headers",
+      "targetColumns": [
+        "product_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.333 < 0.95，数据面对不上（源 3 行 / 孤儿 2 行），已拒绝",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.33333333333333337,
+        "matchRateNonNull": 0.33333333333333337,
+        "orphanCount": 2,
+        "sourceCoverage": 0.2,
+        "distinctSourceKeys": 2,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "pre_locks",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "target": "stock_occupations",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "rule": "composite_pk",
+      "reason": "匹配率 0.375 < 0.95，数据面对不上（源 8 行 / 孤儿 5 行），已拒绝",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 3,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.375,
+        "matchRateNonNull": 0.375,
+        "orphanCount": 5,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 3,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "pre_locks",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "target": "scenario_facts",
+      "targetColumns": [
+        "production_order_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 8 行 / 孤儿 8 行），已拒绝",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 1,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 8,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 1,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "pre_locks",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 8 行 / 孤儿 8 行），已拒绝",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 8,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "purchase_inbound",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 6 行 / 孤儿 6 行），已拒绝",
+      "metrics": {
+        "sourceRows": 6,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 6,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 6,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 6
+      }
+    },
+    {
+      "source": "quality_inspections",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "target": "stock_occupations",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "rule": "composite_pk",
+      "reason": "匹配率 0.667 < 0.95，数据面对不上（源 3 行 / 孤儿 1 行），已拒绝",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 3,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.6666666666666667,
+        "matchRateNonNull": 0.6666666666666667,
+        "orphanCount": 1,
+        "sourceCoverage": 0.6666666666666666,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 3,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "quality_inspections",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 3 行 / 孤儿 3 行），已拒绝",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 3,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "stock_occupations",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "target": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "rule": "same_key_name",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 3 行 / 孤儿 3 行），已拒绝",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 2,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 3,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 2,
+        "nonEmptyRows": 3
+      }
+    }
+  ],
+  "missingDimensions": [
+    {
+      "column": "material_availability.supplier_id",
+      "table": "material_availability",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "material_availability.hold_id",
+      "table": "material_availability",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "material_batches.hold_id",
+      "table": "material_batches",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "material_batches.supplier_id",
+      "table": "material_batches",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "mps_plans.unit_no",
+      "table": "mps_plans",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "plan_entries.entry_order_id",
+      "table": "plan_entries",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "plan_entries.product_id",
+      "table": "plan_entries",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "pre_locks.unit_no",
+      "table": "pre_locks",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "production_orders.work_order_no",
+      "table": "production_orders",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "production_orders.unit_no",
+      "table": "production_orders",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "purchase_inbound.supplier_id",
+      "table": "purchase_inbound",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "stock_occupations.occupied_by",
+      "table": "stock_occupations",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    }
+  ],
+  "skipped": [
+    {
+      "candidateId": "rel_mrp_requirements__id__production_orders__id",
+      "reason": "列类型不兼容：id"
+    },
+    {
+      "candidateId": "rel_plan_entries__id__production_orders__id",
+      "reason": "列类型不兼容：id"
+    },
+    {
+      "candidateId": "rel_pre_locks__id__production_orders__id",
+      "reason": "列类型不兼容：id"
+    },
+    {
+      "candidateId": "rel_production_orders__work_order_no__production_orders__id",
+      "reason": "自引用列 work_order_no 在全部 4 个非空行上都等于 production_orders.id（冗余列/别名），不构成引用关系"
+    }
+  ]
+}

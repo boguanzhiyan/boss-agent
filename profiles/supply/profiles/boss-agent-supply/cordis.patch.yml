@@ -1,0 +1,32 @@
+# 供应链只读场景 Profile（对接 mock 库存服务器）。
+# 前置：先启动 mock（tools/mock-inventory-server，默认 8787）。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+      config:
+        developmentCaller:
+          subject: dev-stock-user
+          tenant: t-dev
+          dataScopes:
+            - F01
+          permissions:
+            - stock:read
+            - purchase:read
+            - knowledge:search
+            - knowledge:read
+          source: development-config
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js
+    - id: boss-agent-supply-chain-tools
+      name: ../../../../plugins/boss-agent-supply-chain-tools/lib/index.js
+      config:
+        baseUrl: http://127.0.0.1:8787
+        allowDevCredentials: true
+        timeoutMs: 5000
+        maxRetries: 2
+        totalDeadlineMs: 12000
+    # K1 知识库工具（dbPath 缺省经 BOSS_AGENT_DB_PATH，与 audit 插件同一 SQLite 文件）
+    - id: boss-agent-knowledge-tools
+      name: ../../../../plugins/boss-agent-knowledge-tools/lib/index.js

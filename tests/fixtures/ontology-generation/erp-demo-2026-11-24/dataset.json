@@ -1,0 +1,739 @@
+{
+  "datasetId": "erp-demo-2026-11-24",
+  "domain": "离散制造（ERP 演示库）",
+  "connectionRef": "boss-agent-erp-pg",
+  "capturedAt": "2026-11-24",
+  "schemaSnapshot": "schema-snapshot.json",
+  "profileRecording": "profile-recording.json",
+  "notes": [
+    "黄金标签由「业务语义 + 数据实测」共同确定，不由引擎产出反推。",
+    "该库里没有任何声明外键，也没有产品/供应商/仓位主数据表：这正是真实企业库的典型形态（ADR-0010 §2.1）。",
+    "product_id 出现在 5 张表里，但不存在产品主数据表。bom_headers 是唯一以 product_id 为主键的表，因此 production_orders.product_id 与 mps_plans.product_id 指向 bom_headers 被记为 accepted（值域完全被覆盖）。Owner 可在评审时改判为 needs_review。",
+    "样本量：最大表 12 行。minSampleRows 取 5 是本数据集（演示连接）声明的连接级口径，全局默认仍为 20（规范 §4.3；主用户 2026-11-24 决策点 1 选 B）。",
+    "W3 通用性收紧（2026-11-24）：只有值域证据（列名不指向表、无结构声明）的候选最高到 needs_review，不得自动发布。plan_entries.parent_order_id → production_orders.id 因此由 accepted 改判 needs_review，accepted 分母由 19 变 18。这是策略变化，不是 ERP 关系变假。"
+  ],
+  "thresholds": {
+    "keyUniquenessMin": 0.99,
+    "matchRateRequiredMin": 0.98,
+    "matchRateOptionalMin": 0.95,
+    "nullRateMaxRequired": 0.02,
+    "minSampleRows": 5,
+    "status": "候选值：由本数据集实测标定，未上升为通用默认标准"
+  },
+  "expected": {
+    "entities": [
+      {
+        "table": "bom_headers",
+        "primaryKey": [
+          "product_id"
+        ]
+      },
+      {
+        "table": "bom_items",
+        "primaryKey": [
+          "product_id",
+          "line_no"
+        ]
+      },
+      {
+        "table": "material_availability",
+        "primaryKey": [
+          "material_id"
+        ]
+      },
+      {
+        "table": "material_batches",
+        "primaryKey": [
+          "material_id",
+          "batch_no"
+        ]
+      },
+      {
+        "table": "materials_stock",
+        "primaryKey": [
+          "material_id"
+        ]
+      },
+      {
+        "table": "mps_plans",
+        "primaryKey": [
+          "plan_no"
+        ]
+      },
+      {
+        "table": "mrp_requirements",
+        "primaryKey": [],
+        "note": "无声明主键：实体候选应为 unknown，不得编造主键（规范 §5.1）"
+      },
+      {
+        "table": "plan_entries",
+        "primaryKey": [],
+        "note": "无声明主键"
+      },
+      {
+        "table": "pre_locks",
+        "primaryKey": [],
+        "note": "无声明主键"
+      },
+      {
+        "table": "production_orders",
+        "primaryKey": [
+          "id"
+        ]
+      },
+      {
+        "table": "purchase_inbound",
+        "primaryKey": [
+          "purchase_order_id"
+        ]
+      },
+      {
+        "table": "quality_inspections",
+        "primaryKey": [
+          "inspection_id"
+        ]
+      },
+      {
+        "table": "reservations",
+        "primaryKey": [
+          "business_key"
+        ],
+        "note": "空表"
+      },
+      {
+        "table": "scenario_facts",
+        "primaryKey": [
+          "production_order_id"
+        ]
+      },
+      {
+        "table": "stock_occupations",
+        "primaryKey": [
+          "material_id",
+          "batch_no"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "sourceTable": "bom_items",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "bom_items",
+        "sourceColumns": [
+          "product_id"
+        ],
+        "targetTable": "bom_headers",
+        "targetColumns": [
+          "product_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "material_availability",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "1:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "material_batches",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "mps_plans",
+        "sourceColumns": [
+          "production_order_id"
+        ],
+        "targetTable": "production_orders",
+        "targetColumns": [
+          "id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "mps_plans",
+        "sourceColumns": [
+          "product_id"
+        ],
+        "targetTable": "bom_headers",
+        "targetColumns": [
+          "product_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "mrp_requirements",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "mrp_requirements",
+        "sourceColumns": [
+          "order_id"
+        ],
+        "targetTable": "production_orders",
+        "targetColumns": [
+          "id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "plan_entries",
+        "sourceColumns": [
+          "parent_order_id"
+        ],
+        "targetTable": "production_orders",
+        "targetColumns": [
+          "id"
+        ],
+        "status": "needs_review",
+        "cardinality": "N:1",
+        "optionality": "required",
+        "note": "W3 改判（2026-11-24）：关系业务上真实存在，但引擎只有值域证据（列名不指向表、无结构声明），W3 起「仅值域证据不得自动发布」，标为 needs_review。黄金标签记录的是期望判定，不是业务事实本身"
+      },
+      {
+        "sourceTable": "pre_locks",
+        "sourceColumns": [
+          "material_id",
+          "batch_no"
+        ],
+        "targetTable": "material_batches",
+        "targetColumns": [
+          "material_id",
+          "batch_no"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "pre_locks",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "pre_locks",
+        "sourceColumns": [
+          "production_order_id"
+        ],
+        "targetTable": "production_orders",
+        "targetColumns": [
+          "id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "production_orders",
+        "sourceColumns": [
+          "product_id"
+        ],
+        "targetTable": "bom_headers",
+        "targetColumns": [
+          "product_id"
+        ],
+        "status": "accepted",
+        "cardinality": "1:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "purchase_inbound",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "quality_inspections",
+        "sourceColumns": [
+          "material_id",
+          "batch_no"
+        ],
+        "targetTable": "material_batches",
+        "targetColumns": [
+          "material_id",
+          "batch_no"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "quality_inspections",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "scenario_facts",
+        "sourceColumns": [
+          "production_order_id"
+        ],
+        "targetTable": "production_orders",
+        "targetColumns": [
+          "id"
+        ],
+        "status": "accepted",
+        "cardinality": "1:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "stock_occupations",
+        "sourceColumns": [
+          "material_id",
+          "batch_no"
+        ],
+        "targetTable": "material_batches",
+        "targetColumns": [
+          "material_id",
+          "batch_no"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "stock_occupations",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "accepted",
+        "cardinality": "N:1",
+        "optionality": "required"
+      },
+      {
+        "sourceTable": "reservations",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "materials_stock",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "unverified",
+        "note": "reservations 是空表：只能给结构证据，不得自动发布"
+      },
+      {
+        "sourceTable": "reservations",
+        "sourceColumns": [
+          "material_id"
+        ],
+        "targetTable": "material_availability",
+        "targetColumns": [
+          "material_id"
+        ],
+        "status": "unverified",
+        "note": "空表下两条结构候选并存，交由 Owner 裁决，不算误报"
+      }
+    ]
+  },
+  "negative": [
+    {
+      "sourceTable": "bom_items",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "material_availability 只是 2 个物料的可用量快照，不是物料主数据；匹配率 0.200"
+    },
+    {
+      "sourceTable": "materials_stock",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "主数据 → 快照的反向边，匹配率 0.200"
+    },
+    {
+      "sourceTable": "material_batches",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "同上，匹配率 0.167"
+    },
+    {
+      "sourceTable": "mrp_requirements",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "同上，匹配率 0.111"
+    },
+    {
+      "sourceTable": "purchase_inbound",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "同上，匹配率 0.000"
+    },
+    {
+      "sourceTable": "quality_inspections",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "同上，匹配率 0.000"
+    },
+    {
+      "sourceTable": "stock_occupations",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "同上，匹配率 0.000"
+    },
+    {
+      "sourceTable": "pre_locks",
+      "sourceColumns": [
+        "material_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "同上，匹配率 0.000"
+    },
+    {
+      "sourceTable": "pre_locks",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "targetTable": "stock_occupations",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "reason": "批次占用是下游快照，不是锁的引用目标；匹配率 0.375"
+    },
+    {
+      "sourceTable": "quality_inspections",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "targetTable": "stock_occupations",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "reason": "同上，匹配率 0.667"
+    },
+    {
+      "sourceTable": "material_batches",
+      "sourceColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "targetTable": "stock_occupations",
+      "targetColumns": [
+        "material_id",
+        "batch_no"
+      ],
+      "reason": "同上，匹配率 0.250"
+    },
+    {
+      "sourceTable": "mps_plans",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "targetTable": "scenario_facts",
+      "targetColumns": [
+        "production_order_id"
+      ],
+      "reason": "scenario_facts 是单行场景快照，不是订单主数据；匹配率 0.000"
+    },
+    {
+      "sourceTable": "pre_locks",
+      "sourceColumns": [
+        "production_order_id"
+      ],
+      "targetTable": "scenario_facts",
+      "targetColumns": [
+        "production_order_id"
+      ],
+      "reason": "同上，匹配率 0.000"
+    },
+    {
+      "sourceTable": "plan_entries",
+      "sourceColumns": [
+        "product_id"
+      ],
+      "targetTable": "bom_headers",
+      "targetColumns": [
+        "product_id"
+      ],
+      "reason": "plan_entries 里存在 PRD-A 这种本库不存在的产品；匹配率 0.333"
+    },
+    {
+      "sourceTable": "plan_entries",
+      "sourceColumns": [
+        "entry_order_id"
+      ],
+      "targetTable": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "reason": "PO-10001 / PO-10008 指向本库不存在的采购订单；孤儿 2 行"
+    },
+    {
+      "sourceTable": "stock_occupations",
+      "sourceColumns": [
+        "occupied_by"
+      ],
+      "targetTable": "production_orders",
+      "targetColumns": [
+        "id"
+      ],
+      "reason": "WO-2100 不在 production_orders 中；没有任何一行能匹配"
+    },
+    {
+      "sourceTable": "purchase_inbound",
+      "sourceColumns": [
+        "supplier_id"
+      ],
+      "targetTable": "material_availability",
+      "targetColumns": [
+        "supplier_id"
+      ],
+      "reason": "没有供应商主数据，两张表的 supplier_id 只是同名列；且它不是任何表的主键"
+    },
+    {
+      "sourceTable": "production_orders",
+      "sourceColumns": [
+        "product_id"
+      ],
+      "targetTable": "materials_stock",
+      "targetColumns": [
+        "material_id"
+      ],
+      "reason": "PRD-* 与 M-* 是两个值域，产品不是物料"
+    }
+  ],
+  "anomalies": [
+    {
+      "table": "reservations",
+      "kind": "empty",
+      "note": "0 行：任何关系都只能是 unverified"
+    },
+    {
+      "table": "material_batches",
+      "kind": "sparse_optional_fk",
+      "column": "inspection_id",
+      "note": "12 行中 9 行为空；非空部分匹配率 1.000、空值率 0.750。当前判定矩阵按全部行计 matchRate（0.250）将其拒绝；是否改为「可选关系用非空子集判定」是待批准的策略项（见 W2 报告决策点 2）"
+    },
+    {
+      "table": "plan_entries",
+      "kind": "orphan",
+      "column": "entry_order_id",
+      "note": "PO-10001 / PO-10008 在库内无对应采购订单"
+    },
+    {
+      "table": "plan_entries",
+      "kind": "orphan",
+      "column": "product_id",
+      "note": "PRD-A 在任何表里都不存在"
+    },
+    {
+      "table": "stock_occupations",
+      "kind": "orphan",
+      "column": "occupied_by",
+      "note": "WO-2100 不在 production_orders"
+    },
+    {
+      "table": "mrp_requirements",
+      "kind": "missing_pk",
+      "note": "有 id bigint 列但没有声明主键"
+    },
+    {
+      "table": "plan_entries",
+      "kind": "missing_pk",
+      "note": "有 id bigint 列但没有声明主键"
+    },
+    {
+      "table": "pre_locks",
+      "kind": "missing_pk",
+      "note": "有 id bigint 列但没有声明主键"
+    },
+    {
+      "table": "quality_inspections",
+      "kind": "denormalized_pointer",
+      "column": "batch_no",
+      "note": "batch_no 单独就能唯一确定批次，但它与 material_id 构成复合键；规范 §5.4 要求只保留复合边，不生成独立单列边"
+    },
+    {
+      "table": "plan_entries",
+      "kind": "coincidental_value_domain",
+      "column": "parent_order_id",
+      "note": "值域与 scenario_facts.production_order_id 重合（matchRate 1.000），但 scenario_facts 只有 1 行；minSampleRows 把它降级为 needs_review。结构门槛无法区分这种巧合，样本量门槛兜住了它"
+    }
+  ],
+  "missingDimensions": [
+    {
+      "dimension": "供应商",
+      "detectedBy": "naming",
+      "status": "unknown",
+      "evidenceColumns": [
+        "material_availability.supplier_id",
+        "material_batches.supplier_id",
+        "purchase_inbound.supplier_id"
+      ]
+    },
+    {
+      "dimension": "占用/锁定单",
+      "detectedBy": "naming",
+      "status": "unknown",
+      "evidenceColumns": [
+        "material_availability.hold_id",
+        "material_batches.hold_id"
+      ]
+    },
+    {
+      "dimension": "生产单元",
+      "detectedBy": "naming",
+      "status": "unknown",
+      "evidenceColumns": [
+        "production_orders.unit_no",
+        "mps_plans.unit_no",
+        "pre_locks.unit_no"
+      ]
+    },
+    {
+      "dimension": "采购订单",
+      "detectedBy": "naming",
+      "status": "unknown",
+      "evidenceColumns": [
+        "plan_entries.entry_order_id"
+      ]
+    },
+    {
+      "dimension": "产品主数据",
+      "covered": [
+        "bom_headers.product_id",
+        "bom_items.product_id",
+        "production_orders.product_id",
+        "mps_plans.product_id"
+      ],
+      "detectedBy": "naming",
+      "status": "partial",
+      "note": "其余 4 处 product_id 已由指向 bom_headers 的 accepted 关系覆盖；plan_entries.product_id 因存在 PRD-A 孤儿而无法归属，故报缺失",
+      "evidenceColumns": [
+        "plan_entries.product_id"
+      ]
+    },
+    {
+      "dimension": "外部工单号",
+      "detectedBy": "naming",
+      "status": "unknown",
+      "evidenceColumns": [
+        "production_orders.work_order_no"
+      ]
+    },
+    {
+      "dimension": "占用执行工单",
+      "detectedBy": "naming",
+      "status": "unknown",
+      "note": "占用记录里写了执行工单号，但本库没有工单主数据；WO-2100 也不在 production_orders 中（见 anomalies）",
+      "evidenceColumns": [
+        "stock_occupations.occupied_by"
+      ]
+    }
+  ],
+  "acceptance": {
+    "precision": "accepted 中的四元组必须全部出现在 expected.relationships（FP = 0）",
+    "recall": "expected.relationships 中 status=accepted 的四元组，召回率不低于 0.9",
+    "negative": "negative 中的四元组一条都不得进入 accepted",
+    "anomalies": "anomalies 中每一类都必须在结果里有对应去向（unverified / rejected / 报告条目），不得静默消失"
+  }
+}

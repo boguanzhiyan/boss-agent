@@ -1,0 +1,756 @@
+{
+  "note": "批次 3a（2026-12-11）：真实数据面首跑（createSqliteAdapter 受控只读探针 + PRAGMA 内省）；阈值沿用 W2 草案 + 连接级 minSampleRows=5；引擎判定逻辑零改动（apps/owner-web/src/integration/ 未动）",
+  "thresholds": {
+    "keyUniquenessMin": 0.99,
+    "matchRateRequiredMin": 0.98,
+    "matchRateOptionalMin": 0.95,
+    "nullRateMaxRequired": 0.02,
+    "minSampleRows": 5
+  },
+  "engineMs": 31,
+  "probes": 272,
+  "accepted": [
+    {
+      "source": "appointment_slots",
+      "sourceColumns": [
+        "deptId"
+      ],
+      "target": "departments",
+      "targetColumns": [
+        "deptId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 4,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.6,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 4
+      }
+    },
+    {
+      "source": "doctor_schedule",
+      "sourceColumns": [
+        "doctorId"
+      ],
+      "target": "doctors",
+      "targetColumns": [
+        "doctorId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 9,
+        "targetRows": 8,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 8,
+        "distinctTargetKeys": 8,
+        "nonEmptyRows": 9
+      }
+    },
+    {
+      "source": "doctors",
+      "sourceColumns": [
+        "deptId"
+      ],
+      "target": "departments",
+      "targetColumns": [
+        "deptId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 8,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 5,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 8
+      }
+    },
+    {
+      "source": "prescriptions",
+      "sourceColumns": [
+        "visitNo"
+      ],
+      "target": "visits",
+      "targetColumns": [
+        "visitNo"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.5,
+        "distinctSourceKeys": 20,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "prescriptions",
+      "sourceColumns": [
+        "drugCode"
+      ],
+      "target": "drugs",
+      "targetColumns": [
+        "drugCode"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "schedule_exceptions",
+      "sourceColumns": [
+        "doctorId"
+      ],
+      "target": "doctors",
+      "targetColumns": [
+        "doctorId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 8,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.375,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 8,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "visit_mirrors",
+      "sourceColumns": [
+        "visitNo"
+      ],
+      "target": "visits",
+      "targetColumns": [
+        "visitNo"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 5,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.075,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 5
+      }
+    },
+    {
+      "source": "visits",
+      "sourceColumns": [
+        "patientId"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 40,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 40
+      }
+    },
+    {
+      "source": "visits",
+      "sourceColumns": [
+        "doctorId"
+      ],
+      "target": "doctors",
+      "targetColumns": [
+        "doctorId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系：匹配率 1.000 / 唯一性 1.000 / 空值率 0.000",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 8,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.875,
+        "distinctSourceKeys": 7,
+        "distinctTargetKeys": 8,
+        "nonEmptyRows": 40
+      }
+    }
+  ],
+  "needsReview": [
+    {
+      "source": "lab_results",
+      "sourceColumns": [
+        "visitNo"
+      ],
+      "target": "visits",
+      "targetColumns": [
+        "visitNo"
+      ],
+      "rule": "same_key_name",
+      "reason": "可选引用待确认：空值率 0.154（源 13 行中 2 行为空），非空子集匹配率 1.000，但全部行匹配率 0.846 < 0.95；需确认该列是否本就可选",
+      "metrics": {
+        "sourceRows": 13,
+        "targetRows": 40,
+        "nullRate": 0.15384615384615385,
+        "keyUniqueness": 1,
+        "matchRate": 0.8461538461538461,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.275,
+        "distinctSourceKeys": 11,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 11
+      }
+    },
+    {
+      "source": "referrals",
+      "sourceColumns": [
+        "batchId"
+      ],
+      "target": "import_batches",
+      "targetColumns": [
+        "batchId"
+      ],
+      "rule": "same_key_name",
+      "reason": "样本量不足（目标 3 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 3,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 3,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "visits",
+      "sourceColumns": [
+        "slotId"
+      ],
+      "target": "appointment_slots",
+      "targetColumns": [
+        "slotId"
+      ],
+      "rule": "same_key_name",
+      "reason": "样本量不足（目标 4 行 < 5），唯一性结论不可靠，需人工确认",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 4,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 4,
+        "nonEmptyRows": 40
+      }
+    },
+    {
+      "source": "visits",
+      "sourceColumns": [
+        "deptId"
+      ],
+      "target": "departments",
+      "targetColumns": [
+        "deptId"
+      ],
+      "rule": "same_key_name",
+      "reason": "可选引用待确认：空值率 0.400（源 40 行中 16 行为空），非空子集匹配率 1.000，但全部行匹配率 0.600 < 0.95；需确认该列是否本就可选",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 5,
+        "nullRate": 0.4,
+        "keyUniqueness": 1,
+        "matchRate": 0.6,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 5,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 24
+      }
+    },
+    {
+      "source": "import_batches",
+      "sourceColumns": [
+        "batchId"
+      ],
+      "target": "visits",
+      "targetColumns": [
+        "visitId"
+      ],
+      "rule": "value_domain",
+      "evidenceStrength": "value_only",
+      "reason": "仅值域证据（非空去重值全部出现在 visits.visitId），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 3,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.075,
+        "distinctSourceKeys": 3,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 3
+      }
+    },
+    {
+      "source": "patients",
+      "sourceColumns": [
+        "homeDeptId"
+      ],
+      "target": "departments",
+      "targetColumns": [
+        "deptId"
+      ],
+      "rule": "value_domain",
+      "evidenceStrength": "value_only",
+      "reason": "可选引用待确认：空值率 0.150（源 40 行中 6 行为空），非空子集匹配率 1.000，但全部行匹配率 0.850 < 0.95；需确认该列是否本就可选",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 5,
+        "nullRate": 0.15,
+        "keyUniqueness": 1,
+        "matchRate": 0.85,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 1,
+        "distinctSourceKeys": 5,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 34
+      }
+    },
+    {
+      "source": "prescriptions",
+      "sourceColumns": [
+        "courseNo"
+      ],
+      "target": "visits",
+      "targetColumns": [
+        "visitId"
+      ],
+      "rule": "value_domain",
+      "evidenceStrength": "value_only",
+      "reason": "仅值域证据（非空去重值全部出现在 visits.visitId），没有命名或结构指向证明该列承担引用职责；数据面对得上也不足以自动发布，需人工确认",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 1,
+        "matchRateNonNull": 1,
+        "orphanCount": 0,
+        "sourceCoverage": 0.3,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 20
+      }
+    }
+  ],
+  "unverified": [
+    {
+      "source": "audit_events",
+      "sourceColumns": [
+        "patient_id"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientId"
+      ],
+      "rule": "same_key_name",
+      "reason": "空表（源 0 行 / 目标 40 行），只有结构证据，需人工确认",
+      "metrics": {
+        "sourceRows": 0,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 0,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 0,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 0
+      }
+    },
+    {
+      "source": "audit_events",
+      "sourceColumns": [
+        "patient_id"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientNo"
+      ],
+      "rule": "name_token",
+      "reason": "空表（源 0 行 / 目标 40 行），只有结构证据，需人工确认",
+      "metrics": {
+        "sourceRows": 0,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 0,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 0,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source": "drugs",
+      "sourceColumns": [
+        "drugCode"
+      ],
+      "target": "drugs",
+      "targetColumns": [
+        "atcCode"
+      ],
+      "rule": "name_token",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 12 行 / 孤儿 12 行），已拒绝",
+      "metrics": {
+        "sourceRows": 12,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 12,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 12
+      }
+    },
+    {
+      "source": "patients",
+      "sourceColumns": [
+        "patientId"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientNo"
+      ],
+      "rule": "name_token",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 40 行 / 孤儿 40 行），已拒绝",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 40,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 40,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 40
+      }
+    },
+    {
+      "source": "patients",
+      "sourceColumns": [
+        "patientNo"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientId"
+      ],
+      "rule": "name_token",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 40 行 / 孤儿 40 行），已拒绝",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 40,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 40,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 40
+      }
+    },
+    {
+      "source": "prescriptions",
+      "sourceColumns": [
+        "drugCode"
+      ],
+      "target": "drugs",
+      "targetColumns": [
+        "atcCode"
+      ],
+      "rule": "name_token",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 20 行 / 孤儿 20 行），已拒绝",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 12,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 20,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 12,
+        "distinctTargetKeys": 12,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "referrals",
+      "sourceColumns": [
+        "patientId"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系匹配率 0.950 < 0.98，已拒绝",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.95,
+        "matchRateNonNull": 0.95,
+        "orphanCount": 1,
+        "sourceCoverage": 0.475,
+        "distinctSourceKeys": 20,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "referrals",
+      "sourceColumns": [
+        "patientId"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientNo"
+      ],
+      "rule": "name_token",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 20 行 / 孤儿 20 行），已拒绝",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 20,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 20,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "referrals",
+      "sourceColumns": [
+        "deptId"
+      ],
+      "target": "departments",
+      "targetColumns": [
+        "deptId"
+      ],
+      "rule": "same_key_name",
+      "reason": "必选关系匹配率 0.950 < 0.98，已拒绝",
+      "metrics": {
+        "sourceRows": 20,
+        "targetRows": 5,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0.95,
+        "matchRateNonNull": 0.95,
+        "orphanCount": 1,
+        "sourceCoverage": 0.6,
+        "distinctSourceKeys": 4,
+        "distinctTargetKeys": 5,
+        "nonEmptyRows": 20
+      }
+    },
+    {
+      "source": "visits",
+      "sourceColumns": [
+        "patientId"
+      ],
+      "target": "patients",
+      "targetColumns": [
+        "patientNo"
+      ],
+      "rule": "name_token",
+      "reason": "匹配率 0.000 < 0.95，数据面对不上（源 40 行 / 孤儿 40 行），已拒绝",
+      "metrics": {
+        "sourceRows": 40,
+        "targetRows": 40,
+        "nullRate": 0,
+        "keyUniqueness": 1,
+        "matchRate": 0,
+        "matchRateNonNull": 0,
+        "orphanCount": 40,
+        "sourceCoverage": 0,
+        "distinctSourceKeys": 40,
+        "distinctTargetKeys": 40,
+        "nonEmptyRows": 40
+      }
+    }
+  ],
+  "missingDimensions": [
+    {
+      "column": "doctor_schedule.roomNo",
+      "table": "doctor_schedule",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "import_batches.operatorId",
+      "table": "import_batches",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "lab_results.panelCode",
+      "table": "lab_results",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "lab_results.operatorId",
+      "table": "lab_results",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "referrals.patientId",
+      "table": "referrals",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "referrals.deptId",
+      "table": "referrals",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    },
+    {
+      "column": "referrals.duplicateOfNo",
+      "table": "referrals",
+      "detectedBy": "naming",
+      "suggestion": "确认该列引用的业务维度是否存在于本库；缺失时建议接入主数据或补充字典"
+    }
+  ],
+  "skipped": [
+    {
+      "candidateId": "rel_lab_results__visitNo__visits__visitId",
+      "reason": "列类型不兼容：visitNo"
+    },
+    {
+      "candidateId": "rel_prescriptions__visitNo__visits__visitId",
+      "reason": "列类型不兼容：visitNo"
+    },
+    {
+      "candidateId": "rel_visit_mirrors__visitNo__visits__visitId",
+      "reason": "列类型不兼容：visitNo"
+    },
+    {
+      "candidateId": "rel_visits__visitId__visits__visitNo",
+      "reason": "列类型不兼容：visitId"
+    },
+    {
+      "candidateId": "rel_visits__visitNo__visits__visitId",
+      "reason": "列类型不兼容：visitNo"
+    }
+  ],
+  "probeFailures": [
+    {
+      "candidateId": "rel_schedule_exceptions__doctorId_weekday__doctor_schedule__doctorId_weekday",
+      "reason": "数据面探针执行失败：row value misused"
+    }
+  ],
+  "overBudget": [],
+  "budget": {
+    "limit": 5000,
+    "statementTimeoutMs": 3000,
+    "uniqueStatements": 252,
+    "executed": 271,
+    "failed": 1,
+    "overBudget": 0,
+    "exhausted": false,
+    "valueDomainIncomplete": false
+  }
+}

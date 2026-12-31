@@ -1,0 +1,196 @@
+diff --git a/packages/sandbox/sandbox-local/src/profiles.ts b/packages/sandbox/sandbox-local/src/profiles.ts
+index 23c10d5f82..13551521c6 100644
+--- a/packages/sandbox/sandbox-local/src/profiles.ts
++++ b/packages/sandbox/sandbox-local/src/profiles.ts
+@@ -5,7 +5,8 @@
+  */
+ 
+ import { grantArgs as landlockGrantArgs } from '@deepseek-ai/node-addon-system/landlock-run'
+-import { writableRoots } from '@deepseek-ai/dsh-sandbox'
++import { canonicalPath, writableRoots } from '@deepseek-ai/dsh-sandbox'
++import { homedir } from 'node:os'
+ import type { SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
+ 
+ /**
+@@ -40,11 +41,47 @@ function sbplString(path: string): string {
+   return `"${path.replaceAll('\\', String.raw`\\`).replaceAll('"', String.raw`\"`)}"`
+ }
+ 
++/**
++ * The user-data roots a confined execution may NOT READ. `(allow default)`
++ * grants reads wholesale; these denials (SBPL: later filters win) carve out
++ * the user-data surface — the home directory, the shared-users area, and the
++ * system private/configuration trees — so a confined shell reads its
++ * workspace and the system runtime surface but not user documents, keys, or
++ * mail. Anything the mode promises writable ({@link writableRoots}) that
++ * nests under a denied root is re-allowed as an explicit read exception:
++ * the mode's promised surface is readable by construction (the darwin
++ * per-user temp dir lives under `/private/var`; a home-nested workspace
++ * under the home denial). The canonical denied roots come from the same
++ * canonicalization the writable roots use, so Seatbelt filters and the
++ * in-process fs fence compare resolved paths consistently.
++ * @param policy - the policy whose writable roots are exempted from denial.
++ * @returns SBPL filter forms denying reads of the user-data surface, with
++ *   per-root exceptions for promised writable roots that nest under them.
++ */
++function seatbeltReadDenialForms(policy: SandboxPolicy): string[] {
++  const deniedRoots = [canonicalPath(homedir()), '/Users/Shared', '/private/var', '/etc'].map(canonicalPath)
++  // A promised writable root nested under (or equal to) a denied root
++  // re-allows its own subpath: SBPL resolves later filters as exceptions to
++  // earlier ones, so the mode's promised surface stays readable while the
++  // rest of the denied region stays closed.
++  const exceptions = writableRoots(policy)
++    .filter(root => deniedRoots.some(denied => root === denied || root.startsWith(`${denied}/`)))
++    .map(root => `(allow file-read* (subpath ${sbplString(root)}))`)
++  return [
++    `(deny file-read* ${deniedRoots.map(root => `(subpath ${sbplString(root)})`).join(' ')})`,
++    ...exceptions,
++  ]
++}
++
+ /**
+  * Build the sandbox-exec arguments and SBPL profile for one policy. The
+  * writable roots come from the shared {@link writableRoots} helper (canonical,
+  * deduplicated) so the Seatbelt grant and the in-process fs fence
+- * (`@deepseek-ai/dsh-fs-sandbox`) can never drift apart.
++ * (`@deepseek-ai/dsh-fs-sandbox`) can never drift apart. `workspace-write`
++ * additionally denies reads of the user-data surface
++ * ({@link seatbeltReadDenialForms}) — the write boundary's read-side twin.
++ * `read-only` keeps the upstream read posture (its semantic is "no writes";
++ * tightening its reads is a separate ruling not yet made).
+  * @param policy - file-effect policy to express as an SBPL profile.
+  * @returns sandbox-exec arguments before the trailing separator and command argv.
+  */
+@@ -54,5 +91,10 @@ export function seatbeltProfileArgs(policy: SandboxPolicy): string[] {
+   if (roots.length > 0) {
+     forms.push(`(allow file-write* ${roots.map(root => `(subpath ${sbplString(root)})`).join(' ')})`)
+   }
++  // The read boundary is a workspace-write semantic (danger-full-access never
++  // reaches a profile — spawnArgv short-circuits it before confine()).
++  if (policy.mode === 'workspace-write') {
++    forms.push(...seatbeltReadDenialForms(policy))
++  }
+   return ['-p', forms.join(' ')]
+ }
+diff --git a/packages/sandbox/sandbox-local/tests/local.spec.ts b/packages/sandbox/sandbox-local/tests/local.spec.ts
+index 41a33b5ff6..51586d5f1d 100644
+--- a/packages/sandbox/sandbox-local/tests/local.spec.ts
++++ b/packages/sandbox/sandbox-local/tests/local.spec.ts
+@@ -9,7 +9,7 @@
+ 
+ import { spawnSync } from 'node:child_process'
+ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+-import { tmpdir } from 'node:os'
++import { homedir, tmpdir } from 'node:os'
+ import { join } from 'node:path'
+ import { afterEach, describe, expect, it, vi } from 'vitest'
+ import { Context } from '@deepseek-ai/cordis'
+@@ -72,6 +72,16 @@ function fakeSeatbeltExec(status: number): string {
+ /** The seatbelt read-only profile — every seatbelt profile starts with these forms. */
+ const SEATBELT_RO_PROFILE = '(version 1) (allow default) (deny file-write*) (allow file-write* (literal "/dev/null"))'
+ 
++/**
++ * The workspace-write read boundary: user-data roots are denied wholesale.
++ * Workspace outside the denied roots needs no exception (deny-list semantics);
++ * roots are canonicalized exactly as the profile builder canonicalizes them
++ * (`/etc` is `/private/etc` on macOS — Seatbelt matches resolved paths).
++ */
++const seatbeltReadDenial = (homedirCanonical: string): string =>
++  `(deny file-read* (subpath "${homedirCanonical}") (subpath "/Users/Shared") (subpath "/private/var") (subpath "${realpathSync.native('/etc')}"))`
++const SEATBELT_READ_DENIAL = seatbeltReadDenial(realpathSync.native(homedir()))
++
+ describe('profile dialects', () => {
+   it('bwrap read-only: whole tree read-only with fresh /dev and private PID-scoped /proc, no writable mounts', () => {
+     expect(bwrapProfileArgs(RO)).toEqual(['--ro-bind', '/', '/', '--dev', '/dev', '--unshare-pid', '--proc', '/proc', '--die-with-parent'])
+@@ -98,22 +108,52 @@ describe('profile dialects', () => {
+     expect(seatbeltProfileArgs(RO)).toEqual(['-p', SEATBELT_RO_PROFILE])
+   })
+ 
+-  it('seatbelt workspace-write: one more allow for the canonicalized workspace root, /tmp, and the user temp dir', () => {
++  it('seatbelt workspace-write: one more allow for the canonicalized workspace root, /tmp, and the user temp dir, plus the user-data read denial', () => {
+     // `/ws` does not exist, so it is granted as spelled (the canonicalization
+     // fallback); `/tmp` and `os.tmpdir()` exist everywhere and are granted
+     // CANONICALIZED — Seatbelt matches resolved paths (`/tmp` IS
+     // `/private/tmp` on macOS), and both collapse to one grant on hosts
+-    // where they resolve to the same directory.
++    // where they resolve to the same directory. The darwin per-user temp dir
++    // nests under /private/var, so the read denial carries an exception
++    // re-allowing that promised temp surface.
+     const roots = [...new Set(['/ws', realpathSync('/tmp'), realpathSync(tmpdir())])]
+     const allow = `(allow file-write* ${roots.map(root => `(subpath "${root}")`).join(' ')})`
+-    expect(seatbeltProfileArgs(WW)).toEqual(['-p', `${SEATBELT_RO_PROFILE} ${allow}`])
++    const tempException = `(allow file-read* (subpath "${realpathSync(tmpdir())}"))`
++    expect(seatbeltProfileArgs(WW)).toEqual(['-p', `${SEATBELT_RO_PROFILE} ${allow} ${SEATBELT_READ_DENIAL} ${tempException}`])
+   })
+ 
+   it('seatbelt workspace-write dedups a workspace root that already IS the temp dir', () => {
+     const profile = seatbeltProfileArgs({ mode: 'workspace-write', workspaceRoot: tmpdir() })[1] as string
+     const grant = `(subpath "${realpathSync(tmpdir())}")`
+     expect(profile).toContain(grant)
+-    expect(profile.split(grant)).toHaveLength(2)
++    // Once in the write allow, once in the read exception (the darwin
++    // per-user temp dir nests under /private/var, so the promised temp area
++    // is re-allowed readable), and nowhere else.
++    expect(profile.split(grant)).toHaveLength(3)
++  })
++
++  it('seatbelt workspace-write denies reads of the user-data surface (home, shared users, private var, etc)', () => {
++    const profile = seatbeltProfileArgs(WW)[1] as string
++    expect(profile).toContain(SEATBELT_READ_DENIAL)
++    // The only read exception is the promised temp surface nesting under
++    // /private/var — the workspace itself is outside the denied roots.
++    const exceptions = profile.split('(allow file-read*').length - 1
++    expect(exceptions).toBe(1)
++    expect(profile).toContain(`(allow file-read* (subpath "${realpathSync(tmpdir())}"))`)
++  })
++
++  it('seatbelt workspace-write re-allows a workspace nested under the home directory', () => {
++    const nested = join(homedir(), 'dsh-nested-ws')
++    const profile = seatbeltProfileArgs({ mode: 'workspace-write', workspaceRoot: nested })[1] as string
++    expect(profile).toContain(SEATBELT_READ_DENIAL)
++    // Later SBPL filters win: the workspace subpath is an exception to the denial.
++    expect(profile).toContain(`(allow file-read* (subpath "${nested}"))`)
++  })
++
++  it('seatbelt read-only keeps the upstream read posture (no read denial)', () => {
++    const profile = seatbeltProfileArgs(RO)[1] as string
++    expect(profile).toEqual(SEATBELT_RO_PROFILE)
++    expect(profile).not.toContain('file-read*')
+   })
+ })
+ 
+diff --git a/packages/sandbox/sandbox-local/tests/seatbelt.e2e.ts b/packages/sandbox/sandbox-local/tests/seatbelt.e2e.ts
+index 289fd4eadd..90f7df502c 100644
+--- a/packages/sandbox/sandbox-local/tests/seatbelt.e2e.ts
++++ b/packages/sandbox/sandbox-local/tests/seatbelt.e2e.ts
+@@ -1,5 +1,5 @@
+ import { spawnSync } from 'node:child_process'
+-import { existsSync, readFileSync } from 'node:fs'
++import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+ import { mkdtemp, rm } from 'node:fs/promises'
+ import { homedir, tmpdir } from 'node:os'
+ import { join } from 'node:path'
+@@ -109,4 +109,23 @@ describe.skipIf(!seatbeltUsable)('sandbox-local: real Seatbelt confinement throu
+     expect(readFileSync(join(hostTmp, 'scratch.txt'), 'utf8')).toBe('tmp-ok')
+     expect(readFileSync(join(userTmp, 'scratch.txt'), 'utf8')).toBe('user-tmp-ok')
+   })
++
++  it('workspace-write reads the workspace but the read denial refuses the user-data surface (home subpaths, /etc)', async () => {
++    const workdir = await tempDir(homedir())
++    const sandbox = await provider()
++    writeFileSync(join(workdir, 'known.txt'), 'inner\n')
++
++    // The workspace itself reads fine (deny-list semantics: no exception needed).
++    const inside = await runConfined(sandbox, `cat ${workdir}/known.txt`, { mode: 'workspace-write', workspaceRoot: workdir })
++    expect(inside.result.status).toBe(0)
++    expect(inside.result.stdout).toBe('inner\n')
++
++    // A home-directory subpath outside the workspace is refused.
++    const home = await runConfined(sandbox, 'ls ~/Documents > /dev/null', { mode: 'workspace-write', workspaceRoot: workdir })
++    expect(home.result.status).not.toBe(0)
++
++    // System configuration is refused too.
++    const etc = await runConfined(sandbox, 'cat /etc/hosts > /dev/null', { mode: 'workspace-write', workspaceRoot: workdir })
++    expect(etc.result.status).not.toBe(0)
++  })
+ })

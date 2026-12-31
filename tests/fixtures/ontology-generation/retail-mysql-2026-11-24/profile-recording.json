@@ -1,0 +1,905 @@
+{
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t0 WHERE t0.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"orders\" t1 WHERE t1.\"orderNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1 FROM (SELECT DISTINCT s.\"CustCode\" AS value FROM \"LegacyCustomerRef\" s WHERE s.\"CustCode\" IS NOT NULL) d": {
+    "distinct_values": 6,
+    "covered_0": "6",
+    "covered_1": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t0 WHERE t0.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"orders\" t1 WHERE t1.\"orderNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1 FROM (SELECT DISTINCT s.\"LegacyCode\" AS value FROM \"LegacyCustomerRef\" s WHERE s.\"LegacyCode\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "covered_0": "0",
+    "covered_1": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"eventId\" AS value FROM \"audit_events\" s WHERE s.\"eventId\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE t.\"Id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operator_dept_id\" AS value FROM \"audit_events\" s WHERE s.\"operator_dept_id\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"members\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operator_dept_id\" AS value FROM \"audit_events\" s WHERE s.\"operator_dept_id\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"operator_dept_id\" AS value FROM \"audit_events\" s WHERE s.\"operator_dept_id\" IS NOT NULL) d": {
+    "distinct_values": 0,
+    "missing": null
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t0 WHERE t0.\"CustCode\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t1 WHERE t1.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"orders\" t2 WHERE t2.\"orderNo\" = d.value) THEN 1 ELSE 0 END) AS covered_2 FROM (SELECT DISTINCT s.\"channelCode\" AS value FROM \"coupon_redemptions\" s WHERE s.\"channelCode\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "covered_0": "0",
+    "covered_1": "0",
+    "covered_2": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"memberNo\" AS value FROM \"members\" s WHERE s.\"memberNo\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE t.\"Id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referrerMemberId\" AS value FROM \"members\" s WHERE s.\"referrerMemberId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"members\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referrerMemberId\" AS value FROM \"members\" s WHERE s.\"referrerMemberId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS nonnull_rows, SUM(CASE WHEN s.\"referrerMemberId\" = s.\"id\" THEN 1 ELSE 0 END) AS same_rows FROM \"members\" s WHERE s.\"referrerMemberId\" IS NOT NULL": {
+    "nonnull_rows": 5,
+    "same_rows": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"referrerMemberId\" AS value FROM \"members\" s WHERE s.\"referrerMemberId\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE t.\"Id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"lineNo\" AS value FROM \"order_items\" s WHERE s.\"lineNo\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"members\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"lineNo\" AS value FROM \"order_items\" s WHERE s.\"lineNo\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"lineNo\" AS value FROM \"order_items\" s WHERE s.\"lineNo\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"orderNo\" AS value FROM \"orders\" s WHERE s.\"orderNo\" IS NOT NULL) d": {
+    "distinct_values": 20,
+    "missing": "20"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t0 WHERE t0.\"CustCode\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t1 WHERE t1.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1 FROM (SELECT DISTINCT s.\"channelCode\" AS value FROM \"orders\" s WHERE s.\"channelCode\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "covered_0": "0",
+    "covered_1": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"paymentId\" AS value FROM \"payments\" s WHERE s.\"paymentId\" IS NOT NULL) d": {
+    "distinct_values": 18,
+    "missing": "18"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"methodCode\" AS value FROM \"payments\" s WHERE s.\"methodCode\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t0 WHERE t0.\"CustCode\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t1 WHERE t1.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"orders\" t2 WHERE t2.\"orderNo\" = d.value) THEN 1 ELSE 0 END) AS covered_2 FROM (SELECT DISTINCT s.\"methodCode\" AS value FROM \"payments\" s WHERE s.\"methodCode\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "covered_0": "0",
+    "covered_1": "0",
+    "covered_2": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"declineCode\" AS value FROM \"payments\" s WHERE s.\"declineCode\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t0 WHERE t0.\"CustCode\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t1 WHERE t1.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"orders\" t2 WHERE t2.\"orderNo\" = d.value) THEN 1 ELSE 0 END) AS covered_2 FROM (SELECT DISTINCT s.\"declineCode\" AS value FROM \"payments\" s WHERE s.\"declineCode\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "covered_0": "0",
+    "covered_1": "0",
+    "covered_2": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"parentCode\" AS value FROM \"product_categories\" s WHERE s.\"parentCode\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS nonnull_rows, SUM(CASE WHEN s.\"parentCode\" = s.\"categoryCode\" THEN 1 ELSE 0 END) AS same_rows FROM \"product_categories\" s WHERE s.\"parentCode\" IS NOT NULL": {
+    "nonnull_rows": 3,
+    "same_rows": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t0 WHERE t0.\"CustCode\" = d.value) THEN 1 ELSE 0 END) AS covered_0, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"members\" t1 WHERE t1.\"memberNo\" = d.value) THEN 1 ELSE 0 END) AS covered_1, SUM(CASE WHEN EXISTS (SELECT 1 FROM \"orders\" t2 WHERE t2.\"orderNo\" = d.value) THEN 1 ELSE 0 END) AS covered_2 FROM (SELECT DISTINCT s.\"parentCode\" AS value FROM \"product_categories\" s WHERE s.\"parentCode\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "covered_0": "0",
+    "covered_1": "0",
+    "covered_2": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"supplierId\" AS value FROM \"products\" s WHERE s.\"supplierId\" IS NOT NULL) d": {
+    "distinct_values": 7,
+    "missing": "7"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"returnId\" AS value FROM \"returns\" s WHERE s.\"returnId\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"shipments\" t WHERE t.\"shipmentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"refundOperatorId\" AS value FROM \"returns\" s WHERE s.\"refundOperatorId\" IS NOT NULL) d": {
+    "distinct_values": 5,
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE t.\"Id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"batch_id\" AS value FROM \"returns\" s WHERE s.\"batch_id\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"members\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"batch_id\" AS value FROM \"returns\" s WHERE s.\"batch_id\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE t.\"id\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"batch_id\" AS value FROM \"returns\" s WHERE s.\"batch_id\" IS NOT NULL) d": {
+    "distinct_values": 8,
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"audit_events\" t WHERE t.\"eventId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE t.\"carrierCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE t.\"couponCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE t.\"levelCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"payments\" t WHERE t.\"paymentId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE t.\"categoryCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"products\" t WHERE t.\"sku\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE t.\"reasonCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"returns\" t WHERE t.\"returnId\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE t.\"warehouseCode\" = d.value) THEN 1 ELSE 0 END) AS missing FROM (SELECT DISTINCT s.\"shipmentId\" AS value FROM \"shipments\" s WHERE s.\"shipmentId\" IS NOT NULL) d": {
+    "distinct_values": 12,
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"Id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"Id\" IS NOT NULL THEN s.\"Id\" END) AS distinct_keys, SUM(CASE WHEN s.\"Id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"LegacyCustomerRef\" s": {
+    "total": 6,
+    "nulls": "0",
+    "distinct_keys": 6,
+    "nonnull_rows": "6"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"id\" IS NOT NULL THEN t.\"id\" END) AS distinct_keys, SUM(CASE WHEN t.\"id\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"members\" t": {
+    "total": 12,
+    "distinct_keys": 12,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"Id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"LegacyCustomerRef\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"Id\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"Id\") FROM \"LegacyCustomerRef\" s WHERE s.\"Id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"Id\" = t.\"id\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"id\" IS NOT NULL THEN t.\"id\" END) AS distinct_keys, SUM(CASE WHEN t.\"id\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"orders\" t": {
+    "total": 20,
+    "distinct_keys": 20,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"Id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"LegacyCustomerRef\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"Id\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"Id\") FROM \"LegacyCustomerRef\" s WHERE s.\"Id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"Id\" = t.\"id\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"member_id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"member_id\" IS NOT NULL THEN s.\"member_id\" END) AS distinct_keys, SUM(CASE WHEN s.\"member_id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"audit_events\" s": {
+    "total": 0,
+    "nulls": null,
+    "distinct_keys": 0,
+    "nonnull_rows": null
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"member_id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"audit_events\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"member_id\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"member_id\") FROM \"audit_events\" s WHERE s.\"member_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"member_id\" = t.\"id\")) matched": {
+    "matched_keys": 0
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"couponCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"couponCode\" IS NOT NULL THEN s.\"couponCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"couponCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"coupon_redemptions\" s": {
+    "total": 10,
+    "nulls": "0",
+    "distinct_keys": 6,
+    "nonnull_rows": "10"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"couponCode\" IS NOT NULL THEN t.\"couponCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"couponCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"coupons\" t": {
+    "total": 6,
+    "distinct_keys": 6,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"couponCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"coupon_redemptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE s.\"couponCode\" = t.\"couponCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"couponCode\") FROM \"coupon_redemptions\" s WHERE s.\"couponCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"coupons\" t WHERE s.\"couponCode\" = t.\"couponCode\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"memberId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"memberId\" IS NOT NULL THEN s.\"memberId\" END) AS distinct_keys, SUM(CASE WHEN s.\"memberId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"coupon_redemptions\" s": {
+    "total": 10,
+    "nulls": "0",
+    "distinct_keys": 9,
+    "nonnull_rows": "10"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"memberId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"coupon_redemptions\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"memberId\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"memberId\") FROM \"coupon_redemptions\" s WHERE s.\"memberId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"memberId\" = t.\"id\")) matched": {
+    "matched_keys": 9
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"id\" IS NOT NULL THEN s.\"id\" END) AS distinct_keys, SUM(CASE WHEN s.\"id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"members\" s": {
+    "total": 12,
+    "nulls": "0",
+    "distinct_keys": 12,
+    "nonnull_rows": "12"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"Id\" IS NOT NULL THEN t.\"Id\" END) AS distinct_keys, SUM(CASE WHEN t.\"Id\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"LegacyCustomerRef\" t": {
+    "total": 6,
+    "distinct_keys": 6,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"members\" s WHERE NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE s.\"id\" = t.\"Id\")": {
+    "unmatched": 6,
+    "orphans": "6"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"id\") FROM \"members\" s WHERE s.\"id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE s.\"id\" = t.\"Id\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"members\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"id\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"id\") FROM \"members\" s WHERE s.\"id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"id\" = t.\"id\")) matched": {
+    "matched_keys": 12
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"member_level_id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"member_level_id\" IS NOT NULL THEN s.\"member_level_id\" END) AS distinct_keys, SUM(CASE WHEN s.\"member_level_id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"members\" s": {
+    "total": 12,
+    "nulls": "8",
+    "distinct_keys": 4,
+    "nonnull_rows": "4"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"levelCode\" IS NOT NULL THEN t.\"levelCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"levelCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"member_levels\" t": {
+    "total": 4,
+    "distinct_keys": 4,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"member_level_id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"members\" s WHERE NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE s.\"member_level_id\" = t.\"levelCode\")": {
+    "unmatched": 8,
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"member_level_id\") FROM \"members\" s WHERE s.\"member_level_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"member_levels\" t WHERE s.\"member_level_id\" = t.\"levelCode\")) matched": {
+    "matched_keys": 4
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"orderNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"orderNo\" IS NOT NULL THEN s.\"orderNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"orderNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"order_items\" s": {
+    "total": 29,
+    "nulls": "0",
+    "distinct_keys": 20,
+    "nonnull_rows": "29"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"orderNo\" IS NOT NULL THEN t.\"orderNo\" END) AS distinct_keys, SUM(CASE WHEN t.\"orderNo\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"orders\" t": {
+    "total": 20,
+    "distinct_keys": 20,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"orderNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"order_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderNo\" = t.\"orderNo\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"orderNo\") FROM \"order_items\" s WHERE s.\"orderNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderNo\" = t.\"orderNo\")) matched": {
+    "matched_keys": 20
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"sku\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"sku\" IS NOT NULL THEN s.\"sku\" END) AS distinct_keys, SUM(CASE WHEN s.\"sku\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"order_items\" s": {
+    "total": 29,
+    "nulls": "0",
+    "distinct_keys": 10,
+    "nonnull_rows": "29"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"sku\" IS NOT NULL THEN t.\"sku\" END) AS distinct_keys, SUM(CASE WHEN t.\"sku\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"products\" t": {
+    "total": 10,
+    "distinct_keys": 10,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"sku\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"order_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"products\" t WHERE s.\"sku\" = t.\"sku\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"sku\") FROM \"order_items\" s WHERE s.\"sku\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"products\" t WHERE s.\"sku\" = t.\"sku\")) matched": {
+    "matched_keys": 10
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"id\" IS NOT NULL THEN s.\"id\" END) AS distinct_keys, SUM(CASE WHEN s.\"id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"orders\" s": {
+    "total": 20,
+    "nulls": "0",
+    "distinct_keys": 20,
+    "nonnull_rows": "20"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE s.\"id\" = t.\"Id\")": {
+    "unmatched": 14,
+    "orphans": "14"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"id\") FROM \"orders\" s WHERE s.\"id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE s.\"id\" = t.\"Id\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"id\" = t.\"id\")": {
+    "unmatched": 8,
+    "orphans": "8"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"id\") FROM \"orders\" s WHERE s.\"id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"id\" = t.\"id\")) matched": {
+    "matched_keys": 12
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"memberId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"memberId\" IS NOT NULL THEN s.\"memberId\" END) AS distinct_keys, SUM(CASE WHEN s.\"memberId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"orders\" s": {
+    "total": 20,
+    "nulls": "0",
+    "distinct_keys": 12,
+    "nonnull_rows": "20"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"memberId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"memberId\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"memberId\") FROM \"orders\" s WHERE s.\"memberId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"memberId\" = t.\"id\")) matched": {
+    "matched_keys": 12
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"memberLevelCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"memberLevelCode\" IS NOT NULL THEN s.\"memberLevelCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"memberLevelCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"orders\" s": {
+    "total": 20,
+    "nulls": "0",
+    "distinct_keys": 4,
+    "nonnull_rows": "20"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"memberLevelCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"member_levels\" t WHERE s.\"memberLevelCode\" = t.\"levelCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"memberLevelCode\") FROM \"orders\" s WHERE s.\"memberLevelCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"member_levels\" t WHERE s.\"memberLevelCode\" = t.\"levelCode\")) matched": {
+    "matched_keys": 4
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"couponCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"couponCode\" IS NOT NULL THEN s.\"couponCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"couponCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"orders\" s": {
+    "total": 20,
+    "nulls": "17",
+    "distinct_keys": 3,
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"couponCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"coupons\" t WHERE s.\"couponCode\" = t.\"couponCode\")": {
+    "unmatched": 17,
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"couponCode\") FROM \"orders\" s WHERE s.\"couponCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"coupons\" t WHERE s.\"couponCode\" = t.\"couponCode\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"orderId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"orderId\" IS NOT NULL THEN s.\"orderId\" END) AS distinct_keys, SUM(CASE WHEN s.\"orderId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"payments\" s": {
+    "total": 18,
+    "nulls": "0",
+    "distinct_keys": 15,
+    "nonnull_rows": "18"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"orderId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"payments\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderId\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"orderId\") FROM \"payments\" s WHERE s.\"orderId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderId\" = t.\"id\")) matched": {
+    "matched_keys": 15
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"categoryCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"categoryCode\" IS NOT NULL THEN s.\"categoryCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"categoryCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"products\" s": {
+    "total": 10,
+    "nulls": "0",
+    "distinct_keys": 6,
+    "nonnull_rows": "10"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"categoryCode\" IS NOT NULL THEN t.\"categoryCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"categoryCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"product_categories\" t": {
+    "total": 6,
+    "distinct_keys": 6,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"categoryCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"products\" s WHERE NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE s.\"categoryCode\" = t.\"categoryCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"categoryCode\") FROM \"products\" s WHERE s.\"categoryCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"product_categories\" t WHERE s.\"categoryCode\" = t.\"categoryCode\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"orderId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"orderId\" IS NOT NULL THEN s.\"orderId\" END) AS distinct_keys, SUM(CASE WHEN s.\"orderId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"returns\" s": {
+    "total": 8,
+    "nulls": "0",
+    "distinct_keys": 8,
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"orderId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"returns\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderId\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"orderId\") FROM \"returns\" s WHERE s.\"orderId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderId\" = t.\"id\")) matched": {
+    "matched_keys": 8
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"sku\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"sku\" IS NOT NULL THEN s.\"sku\" END) AS distinct_keys, SUM(CASE WHEN s.\"sku\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"returns\" s": {
+    "total": 8,
+    "nulls": "0",
+    "distinct_keys": 6,
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"sku\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"returns\" s WHERE NOT EXISTS (SELECT 1 FROM \"products\" t WHERE s.\"sku\" = t.\"sku\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"sku\") FROM \"returns\" s WHERE s.\"sku\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"products\" t WHERE s.\"sku\" = t.\"sku\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"reasonCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"reasonCode\" IS NOT NULL THEN s.\"reasonCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"reasonCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"returns\" s": {
+    "total": 8,
+    "nulls": "0",
+    "distinct_keys": 6,
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"reasonCode\" IS NOT NULL THEN t.\"reasonCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"reasonCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"return_reasons\" t": {
+    "total": 6,
+    "distinct_keys": 6,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"reasonCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"returns\" s WHERE NOT EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE s.\"reasonCode\" = t.\"reasonCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"reasonCode\") FROM \"returns\" s WHERE s.\"reasonCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"return_reasons\" t WHERE s.\"reasonCode\" = t.\"reasonCode\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"orderId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"orderId\" IS NOT NULL THEN s.\"orderId\" END) AS distinct_keys, SUM(CASE WHEN s.\"orderId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"shipments\" s": {
+    "total": 12,
+    "nulls": "0",
+    "distinct_keys": 12,
+    "nonnull_rows": "12"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"orderId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"shipments\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderId\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"orderId\") FROM \"shipments\" s WHERE s.\"orderId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"orderId\" = t.\"id\")) matched": {
+    "matched_keys": 12
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"warehouseCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"warehouseCode\" IS NOT NULL THEN s.\"warehouseCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"warehouseCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"shipments\" s": {
+    "total": 12,
+    "nulls": "0",
+    "distinct_keys": 4,
+    "nonnull_rows": "12"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"warehouseCode\" IS NOT NULL THEN t.\"warehouseCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"warehouseCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"warehouses\" t": {
+    "total": 4,
+    "distinct_keys": 4,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"warehouseCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"shipments\" s WHERE NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE s.\"warehouseCode\" = t.\"warehouseCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"warehouseCode\") FROM \"shipments\" s WHERE s.\"warehouseCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"warehouses\" t WHERE s.\"warehouseCode\" = t.\"warehouseCode\")) matched": {
+    "matched_keys": 4
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"carrierCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"carrierCode\" IS NOT NULL THEN s.\"carrierCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"carrierCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"shipments\" s": {
+    "total": 12,
+    "nulls": "0",
+    "distinct_keys": 3,
+    "nonnull_rows": "12"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"carrierCode\" IS NOT NULL THEN t.\"carrierCode\" END) AS distinct_keys, SUM(CASE WHEN t.\"carrierCode\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"carriers\" t": {
+    "total": 3,
+    "distinct_keys": 3,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"carrierCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"shipments\" s WHERE NOT EXISTS (SELECT 1 FROM \"carriers\" t WHERE s.\"carrierCode\" = t.\"carrierCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"carrierCode\") FROM \"shipments\" s WHERE s.\"carrierCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"carriers\" t WHERE s.\"carrierCode\" = t.\"carrierCode\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"warehouseCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"warehouseCode\" IS NOT NULL THEN s.\"warehouseCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"warehouseCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"sku_stocks\" s": {
+    "total": 30,
+    "nulls": "0",
+    "distinct_keys": 4,
+    "nonnull_rows": "30"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"warehouseCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"sku_stocks\" s WHERE NOT EXISTS (SELECT 1 FROM \"warehouses\" t WHERE s.\"warehouseCode\" = t.\"warehouseCode\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"warehouseCode\") FROM \"sku_stocks\" s WHERE s.\"warehouseCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"warehouses\" t WHERE s.\"warehouseCode\" = t.\"warehouseCode\")) matched": {
+    "matched_keys": 4
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"sku\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"sku\" IS NOT NULL THEN s.\"sku\" END) AS distinct_keys, SUM(CASE WHEN s.\"sku\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"sku_stocks\" s": {
+    "total": 30,
+    "nulls": "0",
+    "distinct_keys": 10,
+    "nonnull_rows": "30"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"sku\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"sku_stocks\" s WHERE NOT EXISTS (SELECT 1 FROM \"products\" t WHERE s.\"sku\" = t.\"sku\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"sku\") FROM \"sku_stocks\" s WHERE s.\"sku\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"products\" t WHERE s.\"sku\" = t.\"sku\")) matched": {
+    "matched_keys": 10
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"CustCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"CustCode\" IS NOT NULL THEN s.\"CustCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"CustCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"LegacyCustomerRef\" s": {
+    "total": 6,
+    "nulls": "0",
+    "distinct_keys": 6,
+    "nonnull_rows": "6"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT CASE WHEN t.\"memberNo\" IS NOT NULL THEN t.\"memberNo\" END) AS distinct_keys, SUM(CASE WHEN t.\"memberNo\" IS NULL THEN 1 ELSE 0 END) AS null_keys FROM \"members\" t": {
+    "total": 12,
+    "distinct_keys": 12,
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"CustCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"LegacyCustomerRef\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"CustCode\" = t.\"memberNo\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"CustCode\") FROM \"LegacyCustomerRef\" s WHERE s.\"CustCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"CustCode\" = t.\"memberNo\")) matched": {
+    "matched_keys": 6
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"referrerMemberId\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"referrerMemberId\" IS NOT NULL THEN s.\"referrerMemberId\" END) AS distinct_keys, SUM(CASE WHEN s.\"referrerMemberId\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"members\" s": {
+    "total": 12,
+    "nulls": "7",
+    "distinct_keys": 3,
+    "nonnull_rows": "5"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"referrerMemberId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"members\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"referrerMemberId\" = t.\"id\")": {
+    "unmatched": 7,
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"referrerMemberId\") FROM \"members\" s WHERE s.\"referrerMemberId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"referrerMemberId\" = t.\"id\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"referrerMemberId\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"members\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"referrerMemberId\" = t.\"id\")": {
+    "unmatched": 7,
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"referrerMemberId\") FROM \"members\" s WHERE s.\"referrerMemberId\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"referrerMemberId\" = t.\"id\")) matched": {
+    "matched_keys": 3
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"lineNo\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"lineNo\" IS NOT NULL THEN s.\"lineNo\" END) AS distinct_keys, SUM(CASE WHEN s.\"lineNo\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"order_items\" s": {
+    "total": 29,
+    "nulls": "0",
+    "distinct_keys": 2,
+    "nonnull_rows": "29"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"lineNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"order_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE s.\"lineNo\" = t.\"Id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"lineNo\") FROM \"order_items\" s WHERE s.\"lineNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"LegacyCustomerRef\" t WHERE s.\"lineNo\" = t.\"Id\")) matched": {
+    "matched_keys": 2
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"lineNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"order_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"lineNo\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"lineNo\") FROM \"order_items\" s WHERE s.\"lineNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"lineNo\" = t.\"id\")) matched": {
+    "matched_keys": 2
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"lineNo\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"order_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"lineNo\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"lineNo\") FROM \"order_items\" s WHERE s.\"lineNo\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"lineNo\" = t.\"id\")) matched": {
+    "matched_keys": 2
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"parentCode\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"parentCode\" IS NOT NULL THEN s.\"parentCode\" END) AS distinct_keys, SUM(CASE WHEN s.\"parentCode\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"product_categories\" s": {
+    "total": 6,
+    "nulls": "3",
+    "distinct_keys": 2,
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"parentCode\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"product_categories\" s WHERE NOT EXISTS (SELECT 1 FROM \"product_categories\" t WHERE s.\"parentCode\" = t.\"categoryCode\")": {
+    "unmatched": 3,
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"parentCode\") FROM \"product_categories\" s WHERE s.\"parentCode\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"product_categories\" t WHERE s.\"parentCode\" = t.\"categoryCode\")) matched": {
+    "matched_keys": 2
+  },
+  "SELECT COUNT(*) AS total, SUM(CASE WHEN s.\"batch_id\" IS NULL THEN 1 ELSE 0 END) AS nulls, COUNT(DISTINCT CASE WHEN s.\"batch_id\" IS NOT NULL THEN s.\"batch_id\" END) AS distinct_keys, SUM(CASE WHEN s.\"batch_id\" IS NOT NULL THEN 1 ELSE 0 END) AS nonnull_rows FROM \"returns\" s": {
+    "total": 8,
+    "nulls": "0",
+    "distinct_keys": 8,
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"batch_id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"returns\" s WHERE NOT EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"batch_id\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"batch_id\") FROM \"returns\" s WHERE s.\"batch_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"members\" t WHERE s.\"batch_id\" = t.\"id\")) matched": {
+    "matched_keys": 8
+  },
+  "SELECT COUNT(*) AS unmatched, SUM(CASE WHEN s.\"batch_id\" IS NOT NULL THEN 1 ELSE 0 END) AS orphans FROM \"returns\" s WHERE NOT EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"batch_id\" = t.\"id\")": {
+    "unmatched": 0,
+    "orphans": null
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"batch_id\") FROM \"returns\" s WHERE s.\"batch_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"orders\" t WHERE s.\"batch_id\" = t.\"id\")) matched": {
+    "matched_keys": 8
+  }
+}

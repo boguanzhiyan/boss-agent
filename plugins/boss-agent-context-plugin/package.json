@@ -1,0 +1,23 @@
+{
+  "name": "@boss-agent/boss-agent-context-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf lib"
+  },
+  "dependencies": {
+    "@boss-agent/contracts": "workspace:*",
+    "@boss-agent/identity": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:../../upstream/deepseek-harness/vendor/cordis",
+    "@deepseek-ai/dsh-agent-loop": "link:../../upstream/deepseek-harness/packages/core/agent-loop",
+    "typescript": "~5.9.0"
+  }
+}

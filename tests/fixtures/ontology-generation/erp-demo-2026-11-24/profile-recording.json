@@ -1,0 +1,1266 @@
+{
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"product_id\" AS value FROM \"bom_headers\" s WHERE s.\"product_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"material_batches\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "12",
+    "missing": "12"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_batches\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_batches\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"plan_no\" AS value FROM \"mps_plans\" s WHERE s.\"plan_no\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"order_id\" AS value FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"parent_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"entry_order_id\" AS value FROM \"plan_entries\" s WHERE s.\"entry_order_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"pre_locks\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"pre_locks\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "8",
+    "missing": "8"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "5"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"id\" AS value FROM \"production_orders\" s WHERE s.\"id\" IS NOT NULL) d": {
+    "distinct_values": "5",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": "4",
+    "missing": "4"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"purchase_order_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"purchase_order_id\" IS NOT NULL) d": {
+    "distinct_values": "6",
+    "missing": "6"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": "2",
+    "missing": "2"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"inspection_id\" AS value FROM \"quality_inspections\" s WHERE s.\"inspection_id\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"business_key\" AS value FROM \"reservations\" s WHERE s.\"business_key\" IS NOT NULL) d": {
+    "distinct_values": "0",
+    "missing": "0"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"stock_occupations\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": "3",
+    "missing": "3"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE t.\"product_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"reservations\" t WHERE t.\"business_key\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE t.\"production_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"occupied_by\" AS value FROM \"stock_occupations\" s WHERE s.\"occupied_by\" IS NOT NULL) d": {
+    "distinct_values": "1",
+    "missing": "1"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"product_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"product_id\")) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS nonnull_rows FROM \"bom_items\" s": {
+    "total": "10",
+    "nulls": "0",
+    "distinct_keys": "5",
+    "nonnull_rows": "10"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"product_id\")) FILTER (WHERE t.\"product_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"product_id\" IS NULL) AS null_keys FROM \"bom_headers\" t": {
+    "total": "5",
+    "distinct_keys": "5",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS orphans FROM \"bom_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"product_id\") FROM \"bom_items\" s WHERE s.\"product_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")) matched": {
+    "matched_keys": "5"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"bom_items\" s": {
+    "total": "10",
+    "nulls": "0",
+    "distinct_keys": "10",
+    "nonnull_rows": "10"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"material_id\")) FILTER (WHERE t.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"material_id\" IS NULL) AS null_keys FROM \"material_availability\" t": {
+    "total": "2",
+    "distinct_keys": "2",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"bom_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "8",
+    "orphans": "8"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"bom_items\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "2"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"material_id\")) FILTER (WHERE t.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"material_id\" IS NULL) AS null_keys FROM \"materials_stock\" t": {
+    "total": "10",
+    "distinct_keys": "10",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"bom_items\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"bom_items\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "10"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"material_availability\" s": {
+    "total": "2",
+    "nulls": "0",
+    "distinct_keys": "2",
+    "nonnull_rows": "2"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"material_availability\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"material_availability\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "2"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL OR s.\"batch_no\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\", s.\"batch_no\")) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS nonnull_rows FROM \"material_batches\" s": {
+    "total": "12",
+    "nulls": "0",
+    "distinct_keys": "12",
+    "nonnull_rows": "12"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"material_id\", t.\"batch_no\")) FILTER (WHERE t.\"material_id\" IS NOT NULL AND t.\"batch_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"material_id\" IS NULL OR t.\"batch_no\" IS NULL) AS null_keys FROM \"stock_occupations\" t": {
+    "total": "3",
+    "distinct_keys": "3",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS orphans FROM \"material_batches\" s WHERE NOT EXISTS (SELECT 1 FROM \"stock_occupations\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")": {
+    "unmatched": "9",
+    "orphans": "9"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\", s.\"batch_no\") FROM \"material_batches\" s WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"stock_occupations\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"material_batches\" s": {
+    "total": "12",
+    "nulls": "0",
+    "distinct_keys": "10",
+    "nonnull_rows": "12"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"material_batches\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "10",
+    "orphans": "10"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"material_batches\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "2"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"material_batches\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"material_batches\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "10"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"inspection_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"inspection_id\")) FILTER (WHERE s.\"inspection_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"inspection_id\" IS NOT NULL) AS nonnull_rows FROM \"material_batches\" s": {
+    "total": "12",
+    "nulls": "9",
+    "distinct_keys": "3",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"inspection_id\")) FILTER (WHERE t.\"inspection_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"inspection_id\" IS NULL) AS null_keys FROM \"quality_inspections\" t": {
+    "total": "3",
+    "distinct_keys": "3",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"inspection_id\" IS NOT NULL) AS orphans FROM \"material_batches\" s WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE s.\"inspection_id\" = t.\"inspection_id\")": {
+    "unmatched": "9",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"inspection_id\") FROM \"material_batches\" s WHERE s.\"inspection_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE s.\"inspection_id\" = t.\"inspection_id\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"materials_stock\" s": {
+    "total": "10",
+    "nulls": "0",
+    "distinct_keys": "10",
+    "nonnull_rows": "10"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"materials_stock\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "8",
+    "orphans": "8"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"materials_stock\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "2"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"production_order_id\")) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS nonnull_rows FROM \"mps_plans\" s": {
+    "total": "5",
+    "nulls": "0",
+    "distinct_keys": "4",
+    "nonnull_rows": "5"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"id\")) FILTER (WHERE t.\"id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"id\" IS NULL) AS null_keys FROM \"production_orders\" t": {
+    "total": "5",
+    "distinct_keys": "5",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS orphans FROM \"mps_plans\" s WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"production_order_id\" = t.\"id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"production_order_id\") FROM \"mps_plans\" s WHERE s.\"production_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"production_order_id\" = t.\"id\")) matched": {
+    "matched_keys": "4"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"production_order_id\")) FILTER (WHERE t.\"production_order_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"production_order_id\" IS NULL) AS null_keys FROM \"scenario_facts\" t": {
+    "total": "1",
+    "distinct_keys": "1",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS orphans FROM \"mps_plans\" s WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE s.\"production_order_id\" = t.\"production_order_id\")": {
+    "unmatched": "5",
+    "orphans": "5"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"production_order_id\") FROM \"mps_plans\" s WHERE s.\"production_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE s.\"production_order_id\" = t.\"production_order_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"product_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"product_id\")) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS nonnull_rows FROM \"mps_plans\" s": {
+    "total": "5",
+    "nulls": "0",
+    "distinct_keys": "4",
+    "nonnull_rows": "5"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS orphans FROM \"mps_plans\" s WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"product_id\") FROM \"mps_plans\" s WHERE s.\"product_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")) matched": {
+    "matched_keys": "4"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"mrp_requirements\" s": {
+    "total": "9",
+    "nulls": "0",
+    "distinct_keys": "9",
+    "nonnull_rows": "9"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"mrp_requirements\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "8",
+    "orphans": "8"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"mrp_requirements\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "1"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"mrp_requirements\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"mrp_requirements\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "9"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"product_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"product_id\")) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS nonnull_rows FROM \"plan_entries\" s": {
+    "total": "3",
+    "nulls": "0",
+    "distinct_keys": "2",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS orphans FROM \"plan_entries\" s WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")": {
+    "unmatched": "2",
+    "orphans": "2"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"product_id\") FROM \"plan_entries\" s WHERE s.\"product_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")) matched": {
+    "matched_keys": "1"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL OR s.\"batch_no\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\", s.\"batch_no\")) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS nonnull_rows FROM \"pre_locks\" s": {
+    "total": "8",
+    "nulls": "0",
+    "distinct_keys": "8",
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS total, COUNT(DISTINCT (t.\"material_id\", t.\"batch_no\")) FILTER (WHERE t.\"material_id\" IS NOT NULL AND t.\"batch_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE t.\"material_id\" IS NULL OR t.\"batch_no\" IS NULL) AS null_keys FROM \"material_batches\" t": {
+    "total": "12",
+    "distinct_keys": "12",
+    "null_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS orphans FROM \"pre_locks\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_batches\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\", s.\"batch_no\") FROM \"pre_locks\" s WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_batches\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")) matched": {
+    "matched_keys": "8"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS orphans FROM \"pre_locks\" s WHERE NOT EXISTS (SELECT 1 FROM \"stock_occupations\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")": {
+    "unmatched": "5",
+    "orphans": "5"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\", s.\"batch_no\") FROM \"pre_locks\" s WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"stock_occupations\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"production_order_id\")) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS nonnull_rows FROM \"pre_locks\" s": {
+    "total": "8",
+    "nulls": "0",
+    "distinct_keys": "4",
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS orphans FROM \"pre_locks\" s WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"production_order_id\" = t.\"id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"production_order_id\") FROM \"pre_locks\" s WHERE s.\"production_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"production_order_id\" = t.\"id\")) matched": {
+    "matched_keys": "4"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS orphans FROM \"pre_locks\" s WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE s.\"production_order_id\" = t.\"production_order_id\")": {
+    "unmatched": "8",
+    "orphans": "8"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"production_order_id\") FROM \"pre_locks\" s WHERE s.\"production_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE s.\"production_order_id\" = t.\"production_order_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"pre_locks\" s": {
+    "total": "8",
+    "nulls": "0",
+    "distinct_keys": "8",
+    "nonnull_rows": "8"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"pre_locks\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "8",
+    "orphans": "8"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"pre_locks\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"pre_locks\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"pre_locks\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "8"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"product_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"product_id\")) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS nonnull_rows FROM \"production_orders\" s": {
+    "total": "5",
+    "nulls": "0",
+    "distinct_keys": "5",
+    "nonnull_rows": "5"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"product_id\" IS NOT NULL) AS orphans FROM \"production_orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"product_id\") FROM \"production_orders\" s WHERE s.\"product_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"bom_headers\" t WHERE s.\"product_id\" = t.\"product_id\")) matched": {
+    "matched_keys": "5"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"purchase_inbound\" s": {
+    "total": "6",
+    "nulls": "0",
+    "distinct_keys": "6",
+    "nonnull_rows": "6"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"purchase_inbound\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "6",
+    "orphans": "6"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"purchase_inbound\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"purchase_inbound\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"purchase_inbound\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "6"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL OR s.\"batch_no\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\", s.\"batch_no\")) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS nonnull_rows FROM \"quality_inspections\" s": {
+    "total": "3",
+    "nulls": "0",
+    "distinct_keys": "3",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS orphans FROM \"quality_inspections\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_batches\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\", s.\"batch_no\") FROM \"quality_inspections\" s WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_batches\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS orphans FROM \"quality_inspections\" s WHERE NOT EXISTS (SELECT 1 FROM \"stock_occupations\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")": {
+    "unmatched": "1",
+    "orphans": "1"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\", s.\"batch_no\") FROM \"quality_inspections\" s WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"stock_occupations\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")) matched": {
+    "matched_keys": "2"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"quality_inspections\" s": {
+    "total": "3",
+    "nulls": "0",
+    "distinct_keys": "3",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"quality_inspections\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "3",
+    "orphans": "3"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"quality_inspections\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"quality_inspections\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"quality_inspections\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"reservations\" s": {
+    "total": "0",
+    "nulls": "0",
+    "distinct_keys": "0",
+    "nonnull_rows": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"reservations\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"reservations\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"reservations\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"reservations\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"production_order_id\")) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS nonnull_rows FROM \"scenario_facts\" s": {
+    "total": "1",
+    "nulls": "0",
+    "distinct_keys": "1",
+    "nonnull_rows": "1"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"production_order_id\" IS NOT NULL) AS orphans FROM \"scenario_facts\" s WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"production_order_id\" = t.\"id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"production_order_id\") FROM \"scenario_facts\" s WHERE s.\"production_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"production_order_id\" = t.\"id\")) matched": {
+    "matched_keys": "1"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL OR s.\"batch_no\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\", s.\"batch_no\")) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS nonnull_rows FROM \"stock_occupations\" s": {
+    "total": "3",
+    "nulls": "0",
+    "distinct_keys": "3",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL) AS orphans FROM \"stock_occupations\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_batches\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\", s.\"batch_no\") FROM \"stock_occupations\" s WHERE s.\"material_id\" IS NOT NULL AND s.\"batch_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_batches\" t WHERE s.\"material_id\" = t.\"material_id\" AND s.\"batch_no\" = t.\"batch_no\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"material_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"material_id\")) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS nonnull_rows FROM \"stock_occupations\" s": {
+    "total": "3",
+    "nulls": "0",
+    "distinct_keys": "3",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"stock_occupations\" s WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "3",
+    "orphans": "3"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"stock_occupations\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"material_availability\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "0"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"material_id\" IS NOT NULL) AS orphans FROM \"stock_occupations\" s WHERE NOT EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"material_id\") FROM \"stock_occupations\" s WHERE s.\"material_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"materials_stock\" t WHERE s.\"material_id\" = t.\"material_id\")) matched": {
+    "matched_keys": "3"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"order_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"order_id\")) FILTER (WHERE s.\"order_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"order_id\" IS NOT NULL) AS nonnull_rows FROM \"mrp_requirements\" s": {
+    "total": "9",
+    "nulls": "0",
+    "distinct_keys": "5",
+    "nonnull_rows": "9"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"order_id\" IS NOT NULL) AS orphans FROM \"mrp_requirements\" s WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"order_id\" = t.\"id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"order_id\") FROM \"mrp_requirements\" s WHERE s.\"order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"order_id\" = t.\"id\")) matched": {
+    "matched_keys": "5"
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"parent_order_id\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"parent_order_id\")) FILTER (WHERE s.\"parent_order_id\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"parent_order_id\" IS NOT NULL) AS nonnull_rows FROM \"plan_entries\" s": {
+    "total": "3",
+    "nulls": "0",
+    "distinct_keys": "1",
+    "nonnull_rows": "3"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"parent_order_id\" IS NOT NULL) AS orphans FROM \"plan_entries\" s WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"parent_order_id\" = t.\"id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"parent_order_id\") FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"parent_order_id\" = t.\"id\")) matched": {
+    "matched_keys": "1"
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"parent_order_id\" IS NOT NULL) AS orphans FROM \"plan_entries\" s WHERE NOT EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE s.\"parent_order_id\" = t.\"production_order_id\")": {
+    "unmatched": "0",
+    "orphans": "0"
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"parent_order_id\") FROM \"plan_entries\" s WHERE s.\"parent_order_id\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"scenario_facts\" t WHERE s.\"parent_order_id\" = t.\"production_order_id\")) matched": {
+    "matched_keys": "1"
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"material_availability\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"material_availability\" t WHERE t.\"material_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"hold_id\" AS value FROM \"material_availability\" s WHERE s.\"hold_id\" IS NOT NULL) d": {
+    "distinct_values": 1,
+    "missing": 1
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"mps_plans\" t WHERE t.\"plan_no\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"mps_plans\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"work_order_no\" AS value FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 0
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE t.\"id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"unit_no\" AS value FROM \"production_orders\" s WHERE s.\"unit_no\" IS NOT NULL) d": {
+    "distinct_values": 4,
+    "missing": 4
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"purchase_inbound\" t WHERE t.\"purchase_order_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"supplier_id\" AS value FROM \"purchase_inbound\" s WHERE s.\"supplier_id\" IS NOT NULL) d": {
+    "distinct_values": 2,
+    "missing": 2
+  },
+  "SELECT COUNT(*) AS distinct_values, COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM \"quality_inspections\" t WHERE t.\"inspection_id\" = d.value)) AS missing FROM (SELECT DISTINCT s.\"batch_no\" AS value FROM \"quality_inspections\" s WHERE s.\"batch_no\" IS NOT NULL) d": {
+    "distinct_values": 3,
+    "missing": 3
+  },
+  "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE s.\"work_order_no\" IS NULL) AS nulls, COUNT(DISTINCT (s.\"work_order_no\")) FILTER (WHERE s.\"work_order_no\" IS NOT NULL) AS distinct_keys, COUNT(*) FILTER (WHERE s.\"work_order_no\" IS NOT NULL) AS nonnull_rows FROM \"production_orders\" s": {
+    "total": 5,
+    "nulls": 1,
+    "distinct_keys": 4,
+    "nonnull_rows": 4
+  },
+  "SELECT COUNT(*) AS unmatched, COUNT(*) FILTER (WHERE s.\"work_order_no\" IS NOT NULL) AS orphans FROM \"production_orders\" s WHERE NOT EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"work_order_no\" = t.\"id\")": {
+    "unmatched": 1,
+    "orphans": 0
+  },
+  "SELECT COUNT(*) AS matched_keys FROM (SELECT DISTINCT (s.\"work_order_no\") FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL AND EXISTS (SELECT 1 FROM \"production_orders\" t WHERE s.\"work_order_no\" = t.\"id\")) matched": {
+    "matched_keys": 4
+  },
+  "SELECT COUNT(*) AS nonnull_rows, COUNT(*) FILTER (WHERE s.\"work_order_no\" = s.\"id\") AS same_rows FROM \"production_orders\" s WHERE s.\"work_order_no\" IS NOT NULL": {
+    "nonnull_rows": 4,
+    "same_rows": 4
+  }
+}

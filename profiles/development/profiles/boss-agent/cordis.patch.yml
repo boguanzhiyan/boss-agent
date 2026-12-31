@@ -1,0 +1,21 @@
+# development profile 装配模板（boss-agent 开发环境）。
+#
+# 开发语义：developmentCaller 注入本地开发身份（source: development-config）；
+# 不设 rejectDevelopmentCaller / allowedSources —— 与生产模板
+# （profiles/enterprise/profiles/boss-agent-production/cordis.patch.yml）的三道闸相反。
+# profile-gate 测试用它证明规则不是恒绿（PG-1/PG-2/PG-3 全部命中拒绝）。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+      config:
+        developmentCaller:
+          subject: dev-user
+          tenant: t-dev
+          dataScopes: ['F01']
+          permissions:
+            - stock:read
+          source: development-config
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js

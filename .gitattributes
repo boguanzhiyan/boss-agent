@@ -1,0 +1,4 @@
+# Stable shell scripts, migration checksums and built-in skill hashes.
+* text=auto eol=lf
+# Unified diff context lines can end with a single space, including at EOF.
+*.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof

@@ -1,0 +1,779 @@
+{
+  "connectorKind": "mysql",
+  "sourceId": "retail-mysql",
+  "capturedAt": "2026-11-24T00:00:00.000Z",
+  "tables": [
+    {
+      "name": "LegacyCustomerRef",
+      "columns": [
+        {
+          "name": "Id",
+          "dataType": "int",
+          "nullable": false,
+          "autoIncrement": true,
+          "defaultValue": null
+        },
+        {
+          "name": "CustCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "LegacyCode",
+          "dataType": "varchar",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY",
+        "uk_legacy_cust"
+      ],
+      "uniqueKeys": [
+        [
+          "CustCode"
+        ]
+      ]
+    },
+    {
+      "name": "audit_events",
+      "columns": [
+        {
+          "name": "eventId",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "member_id",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "operator_dept_id",
+          "dataType": "bigint",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "action",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "occurredAt",
+          "dataType": "datetime",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "eventId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "carriers",
+      "columns": [
+        {
+          "name": "carrierCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "carrierName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "carrierCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "coupon_redemptions",
+      "columns": [
+        {
+          "name": "couponCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "memberId",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "issuedAt",
+          "dataType": "datetime",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "usedAt",
+          "dataType": "datetime",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "channelCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "couponCode",
+        "memberId",
+        "issuedAt"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "coupons",
+      "columns": [
+        {
+          "name": "couponCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "couponName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "discount",
+          "dataType": "decimal",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "couponCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "member_levels",
+      "columns": [
+        {
+          "name": "levelCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "levelName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "minPoints",
+          "dataType": "int",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "levelCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "members",
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": true,
+          "defaultValue": null
+        },
+        {
+          "name": "memberNo",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "nickname",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "member_level_id",
+          "dataType": "char",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "referrerMemberId",
+          "dataType": "bigint",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "joinedAt",
+          "dataType": "datetime",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY",
+        "uk_members_no"
+      ],
+      "uniqueKeys": [
+        [
+          "memberNo"
+        ]
+      ]
+    },
+    {
+      "name": "order_items",
+      "columns": [
+        {
+          "name": "orderNo",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "lineNo",
+          "dataType": "int",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "sku",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "quantity",
+          "dataType": "int",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "unitPrice",
+          "dataType": "decimal",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "orderNo",
+        "lineNo"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": true,
+          "defaultValue": null
+        },
+        {
+          "name": "orderNo",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "memberId",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "memberLevelCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "channelCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "couponCode",
+          "dataType": "char",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "placedAt",
+          "dataType": "datetime",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "totalAmount",
+          "dataType": "decimal",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY",
+        "uk_orders_no"
+      ],
+      "uniqueKeys": [
+        [
+          "orderNo"
+        ]
+      ]
+    },
+    {
+      "name": "payments",
+      "columns": [
+        {
+          "name": "paymentId",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "orderId",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "methodCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "declineCode",
+          "dataType": "char",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "amount",
+          "dataType": "decimal",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "paidAt",
+          "dataType": "datetime",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "paymentId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "product_categories",
+      "columns": [
+        {
+          "name": "categoryCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "categoryName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "parentCode",
+          "dataType": "char",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "categoryCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "products",
+      "columns": [
+        {
+          "name": "sku",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "productName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "categoryCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "listPrice",
+          "dataType": "decimal",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "supplierId",
+          "dataType": "char",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "sku"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "return_reasons",
+      "columns": [
+        {
+          "name": "reasonCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "reasonName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "refundable",
+          "dataType": "tinyint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "reasonCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "returns",
+      "columns": [
+        {
+          "name": "returnId",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "orderId",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "sku",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "reasonCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "refundOperatorId",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "batch_id",
+          "dataType": "bigint",
+          "nullable": true,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "returnedAt",
+          "dataType": "datetime",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "returnId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "shipments",
+      "columns": [
+        {
+          "name": "shipmentId",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "orderId",
+          "dataType": "bigint",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "warehouseCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "carrierCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "shippedAt",
+          "dataType": "datetime",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "shipmentId"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "sku_stocks",
+      "columns": [
+        {
+          "name": "warehouseCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "sku",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "onHand",
+          "dataType": "int",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "reservedQty",
+          "dataType": "int",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "warehouseCode",
+        "sku"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    },
+    {
+      "name": "warehouses",
+      "columns": [
+        {
+          "name": "warehouseCode",
+          "dataType": "char",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "warehouseName",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        },
+        {
+          "name": "region",
+          "dataType": "varchar",
+          "nullable": false,
+          "autoIncrement": false,
+          "defaultValue": null
+        }
+      ],
+      "primaryKey": [
+        "warehouseCode"
+      ],
+      "foreignKeys": [],
+      "indexes": [
+        "PRIMARY"
+      ],
+      "uniqueKeys": []
+    }
+  ]
+}

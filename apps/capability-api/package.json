@@ -1,0 +1,36 @@
+{
+  "name": "@boss-agent/capability-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf lib"
+  },
+  "dependencies": {
+    "@boss-agent/audit": "workspace:*",
+    "@boss-agent/authn": "workspace:*",
+    "@boss-agent/authn-sign-token": "workspace:*",
+    "@boss-agent/connector-core": "workspace:*",
+    "@boss-agent/connector-http": "workspace:*",
+    "@boss-agent/connector-mysql": "workspace:*",
+    "@boss-agent/connector-postgres": "workspace:*",
+    "@boss-agent/connector-sqlite": "workspace:*",
+    "@boss-agent/contracts": "workspace:*",
+    "@boss-agent/domain-supply-chain": "workspace:*",
+    "@boss-agent/governance": "workspace:*",
+    "@boss-agent/identity": "workspace:*",
+    "@boss-agent/ontology": "workspace:*",
+    "@boss-agent/owner-web": "workspace:*",
+    "@boss-agent/semantic-query": "workspace:*",
+    "@boss-agent/skills": "workspace:*",
+    "@boss-agent/storage": "workspace:*",
+    "@boss-agent/workflow-service": "workspace:*",
+    "@boss-agent/workflow": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "~5.9.0"
+  }
+}

@@ -1,0 +1,40 @@
+# 供应链只读场景的 Web 交互 Profile（多轮对话）。
+# 与 boss-agent-supply 的区别：bundles 用 dsh-web-app（浏览器界面 + 持久会话），
+# 替代 dsh-headless（一次性任务）；插件与身份配置完全相同。
+# 前置：共享 Mock ERP（tools/mock-inventory-server，:8819；由 start-boss-agent.sh 的
+# ensure-mock-erp.sh 自动拉起/复用，无需手动起）。
+- insert:
+    - id: boss-agent-context-plugin
+      name: ../../../../plugins/boss-agent-context-plugin/lib/index.js
+      config:
+        developmentCaller:
+          subject: dev-stock-user
+          tenant: t-dev
+          dataScopes:
+            - F01
+          permissions:
+            - stock:read
+            - purchase:read
+            - knowledge:search
+            - knowledge:read
+          source: development-config
+    - id: boss-agent-policy-plugin
+      name: ../../../../plugins/boss-agent-policy-plugin/lib/index.js
+    - id: boss-agent-audit-plugin
+      name: ../../../../plugins/boss-agent-audit-plugin/lib/index.js
+    - id: boss-agent-supply-chain-tools
+      name: ../../../../plugins/boss-agent-supply-chain-tools/lib/index.js
+      config:
+        # 共享 Mock ERP：:8819（与 start-workflow-demo.sh 复用，由 ensure-mock-erp.sh 拉起/复用）
+        baseUrl: http://127.0.0.1:8819
+        allowDevCredentials: true
+        timeoutMs: 5000
+        maxRetries: 2
+        totalDeadlineMs: 12000
+    # K1 知识库工具（dbPath 缺省经 BOSS_AGENT_DB_PATH，与 audit 插件同一 SQLite 文件）
+    - id: boss-agent-knowledge-tools
+      name: ../../../../plugins/boss-agent-knowledge-tools/lib/index.js
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-08-13.1
