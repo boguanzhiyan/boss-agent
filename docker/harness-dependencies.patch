@@ -150,7 +150,7 @@ index 9d834a6..e9f5825 100644
 +  tar@7: ^8.0.2
 +  minimatch@9: ^11.0.8
 +  minimatch@10: ^11.0.8
-+  glob@10: 15.0.5
++  glob@10: 15.0.14
 +  katex@0.16: ^0.18.2
 +  uuid@8: 11.1.1
    '@deepseek-ai/cosmokit': link:vendor/cosmokit
@@ -2553,8 +2553,8 @@ index 9d834a6..e9f5825 100644
 -    resolution: {integrity: sha512-DfXN8DfhJ7NH3Oe7cFmu3NCu1wKbkReJ8TorzSAFbSKrlNaQSKfIzqYqVY8zlbs2NLBbWpRiU52GX2PbaBVNkg==}
 -    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 -    hasBin: true
-+  glob@15.0.5:
-+    resolution: {integrity: sha512-mjC33OaVpvGP6fgQfG4IC/NdDnC50EgW0mTvOqMdW43l8UW7tU5iSUEhR8YgZ3z8lEiCCJKVocWcTmQgpnLIzw==}
++  glob@15.0.14:
++    resolution: {integrity: sha512-JkjkvDiWnQ5FkEJrS8ttopgKak3MZMshiBVQBEEiisSdiw1bcE8rGmAz/WkfLXNU9XljJwpWyqvZQIlyg5YTgw==}
 +    engines: {node: 20 || >=22}
  
    glob@7.2.3:
@@ -4037,7 +4037,7 @@ index 9d834a6..e9f5825 100644
        diff: 8.0.4
 -      glob: 10.5.0
 -      minimatch: 10.2.5
-+      glob: 15.0.5
++      glob: 15.0.14
 +      minimatch: 11.0.28
      transitivePeerDependencies:
        - '@cfworker/json-schema'
@@ -5147,7 +5147,7 @@ index 9d834a6..e9f5825 100644
        is-glob: 4.0.3
  
 -  glob@10.5.0:
-+  glob@15.0.5:
++  glob@15.0.14:
      dependencies:
 -      foreground-child: 3.3.1
 -      jackspeak: 3.4.3
@@ -6340,7 +6340,7 @@ index 83395be..d3bd68b 100644
 +  'tar@7': '^8.0.2'
 +  'minimatch@9': '^11.0.8'
 +  'minimatch@10': '^11.0.8'
-+  'glob@10': '15.0.5'
++  'glob@10': '15.0.14'
 +  'katex@0.16': '^0.18.2'
 +  'uuid@8': '11.1.1'
    '@deepseek-ai/cosmokit': 'link:vendor/cosmokit'
