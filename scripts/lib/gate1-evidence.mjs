@@ -96,7 +96,7 @@ export function initialRecord(id) {
       : definition.applicability === 'deferred'
         ? 'Desktop is deferred for phase 1 and is not part of the shared-web Gate 1 result.'
         : 'Scenario has not been executed.',
-    decisionRef: null,
+    decisionRef: definition.applicability === 'not_applicable' ? 'docs/adr/0005-credential-boundaries.md' : null,
   }
 }
 
