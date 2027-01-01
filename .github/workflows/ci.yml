@@ -49,6 +49,13 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
+      # BuildKit and containerd both need space while exporting the Harness image.
+      - name: Free unused SDK space on the disposable hosted runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
       - name: Verify first login, demo query and restart in Chrome
         run: |
           corepack enable
